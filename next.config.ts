@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
     formats: ['image/webp'],
   },
   webpack: (config) => {
-    config.resolve.symlinks = false;
+    if (process.platform === 'win32' && !process.env.VERCEL) {
+      config.resolve.symlinks = false;
+    }
     return config;
   },
   async headers() {
