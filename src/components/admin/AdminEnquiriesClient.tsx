@@ -1,0 +1,338 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import { Check, MessageCircle, Phone, RefreshCw, Search, X } from 'lucide-react';
+import { AdminListSkeleton } from '@/components/ui/Skeleton';
+import { buildWhatsAppLink } from '@/lib/security';
+import type { EnquiryRecord, EnquiryStatus } from '@/lib/types';
+
+const STATUSES: Array<'All' | EnquiryStatus> = [
+  'All',
+  'New',
+  'Contacted',
+  'Trial Booked',
+  'Approved',
+  'Joined',
+  'Rejected',
+];
+
+const STATUS_BADGE: Record<EnquiryStatus, string> = {
+  New: 'bg-orange-100 text-cricket-orange-dark',
+  Contacted: 'bg-blue-100 text-blue-800',
+  'Trial Booked': 'bg-purple-100 text-purple-800',
+  Approved: 'bg-green-100 text-cricket-green-dark',
+  Joined: 'bg-emerald-100 text-emerald-800',
+  Rejected: 'bg-red-100 text-red-700',
+};
+
+export default function AdminEnquiriesClient({
+  initialEnquiries,
+  isLiveDb,
+}: {
+  initialEnquiries: EnquiryRecord[];
+  isLiveDb: boolean;
+}) {
+  const [rows, setRows] = useState<EnquiryRecord[]>(initialEnquiries);
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'All' | EnquiryStatus>('All');
+  const [programFilter, setProgramFilter] = useState<'all' | 'day' | 'hostel'>('all');
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [toast, setToast] = useState('');
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+
+  const refreshRows = async () => {
+    setRefreshing(true);
+    try {
+      const resp = await fetch('/api/admin/enquiries', { cache: 'no-store' });
+      const json = (await resp.json().catch(() => ({}))) as {
+        ok?: boolean;
+        enquiries?: EnquiryRecord[];
+        error?: string;
+      };
+      if (!resp.ok || !json.ok) {
+        showToast(json.error || 'Could not refresh enquiries.');
+        return;
+      }
+      setRows(json.enquiries || []);
+      showToast('Enquiries refreshed.');
+    } catch {
+      showToast('Network error refreshing enquiries.');
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return rows.filter((r) => {
+      if (statusFilter !== 'All' && r.status !== statusFilter) return false;
+      if (programFilter !== 'all' && r.program_type !== programFilter) return false;
+      if (!q) return true;
+      return (
+        r.student_name.toLowerCase().includes(q) ||
+        r.parent_name.toLowerCase().includes(q) ||
+        r.phone.includes(q) ||
+        (r.ref_code || '').toLowerCase().includes(q)
+      );
+    });
+  }, [rows, query, statusFilter, programFilter]);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3500);
+  };
+
+  const runAction = async (
+    id: string,
+    payload: { action: 'approve' | 'reject' | 'status' | 'notes'; status?: EnquiryStatus; notes?: string }
+  ) => {
+    setBusyId(id);
+    try {
+      const resp = await fetch(`/api/admin/enquiries/${id}/action`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = (await resp.json().catch(() => ({}))) as {
+        ok?: boolean;
+        status?: EnquiryStatus;
+        error?: string;
+      };
+      if (!resp.ok || !json.ok) {
+        showToast(json.error || 'Action failed.');
+        return;
+      }
+
+      setRows((prev) =>
+        prev.map((row) =>
+          row.id === id
+            ? {
+                ...row,
+                status: json.status || row.status,
+                notes: payload.notes !== undefined ? payload.notes : row.notes,
+              }
+            : row
+        )
+      );
+      showToast(
+        payload.action === 'approve'
+          ? 'Approved! Student & parent records created.'
+          : payload.action === 'reject'
+          ? 'Enquiry marked Rejected.'
+          : 'Updated successfully.'
+      );
+    } catch {
+      showToast('Network error updating enquiry.');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Enquiries &amp; Admissions</h1>
+          <p className="mt-1 text-sm text-slate-600">
+            One-tap Approve creates linked parent &amp; student records and logs welcome confirmation.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {isLiveDb && (
+            <button
+              type="button"
+              disabled={refreshing}
+              onClick={refreshRows}
+              className="btn-outline-navy min-h-[40px] px-3.5 py-2 text-xs"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+          )}
+          <span className="rounded-full bg-navy-100 px-3.5 py-1.5 text-xs font-extrabold tabular-nums text-navy-900">
+            {filtered.length} showing
+          </span>
+        </div>
+      </div>
+
+      {refreshing && <AdminListSkeleton rows={4} embedded />}
+
+      {toast && (
+        <div className="rounded-xl border border-navy-200 bg-navy-900 px-4 py-3 text-xs font-bold text-white shadow">
+          {toast}
+        </div>
+      )}
+
+      {!isLiveDb && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
+          Connect Supabase environment variables to view &amp; approve live enquiries.
+        </div>
+      )}
+
+      {/* Search & filters */}
+      <div className="card-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search student, parent, mobile, or ref code..."
+            className="field-input pl-10"
+          />
+        </div>
+        <select
+          className="field-input sm:w-44"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value as 'All' | EnquiryStatus)}
+        >
+          {STATUSES.map((s) => (
+            <option key={s} value={s}>
+              Status: {s}
+            </option>
+          ))}
+        </select>
+        <select
+          className="field-input sm:w-40"
+          value={programFilter}
+          onChange={(e) => setProgramFilter(e.target.value as 'all' | 'day' | 'hostel')}
+        >
+          <option value="all">All Programs</option>
+          <option value="hostel">Hostel (₹7k)</option>
+          <option value="day">Day Scholar</option>
+        </select>
+      </div>
+
+      {/* Responsive card list (mobile-first, zero horizontal overflow) */}
+      {!refreshing && (
+      <div className="space-y-4">
+        {filtered.length === 0 ? (
+          <div className="card-surface p-10 text-center text-sm text-slate-500">
+            No matching enquiries found.
+          </div>
+        ) : (
+          filtered.map((row) => {
+            const busy = busyId === row.id;
+            const draft = noteDrafts[row.id] ?? row.notes ?? '';
+            return (
+              <article key={row.id} className="card-surface p-5 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-lg font-extrabold text-navy-900">{row.student_name}</h2>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                          STATUS_BADGE[row.status]
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                        {row.program_type === 'hostel' ? 'Hostel (₹7,000/mo)' : 'Day Scholar'}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-slate-500">
+                      Ref: <strong className="text-navy-800">{row.ref_code}</strong> • Parent:{' '}
+                      <strong>{row.parent_name}</strong> • Age: {row.age ?? '—'} • {row.playing_role} • Source:{' '}
+                      {row.lead_source}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={`tel:+${row.phone}`}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-navy-900 hover:bg-navy-50"
+                    >
+                      <Phone className="h-3.5 w-3.5" />
+                      Call
+                    </a>
+                    <a
+                      href={buildWhatsAppLink(
+                        row.whatsapp || row.phone,
+                        `Namaste ${row.parent_name}, this is Coach Raj Yadav from Sree Jee Cricket Academy regarding ${row.student_name}'s enquiry (${row.ref_code}).`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-cricket-green px-3 py-2 text-xs font-bold text-white hover:bg-cricket-green-dark"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
+
+                {row.message && (
+                  <p className="mt-3 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700">
+                    “{row.message}”
+                  </p>
+                )}
+
+                <div className="mt-4 grid gap-3 border-t border-surface-border pt-4 lg:grid-cols-12 lg:items-center">
+                  <div className="flex gap-2 lg:col-span-6">
+                    <input
+                      type="text"
+                      value={draft}
+                      onChange={(e) => setNoteDrafts((prev) => ({ ...prev, [row.id]: e.target.value }))}
+                      placeholder="Coach notes..."
+                      className="field-input py-2 text-xs"
+                    />
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => runAction(row.id, { action: 'notes', notes: draft })}
+                      className="btn-outline-navy shrink-0 px-3 py-2 text-xs"
+                    >
+                      Save Note
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-end gap-2 lg:col-span-6">
+                    <select
+                      disabled={busy}
+                      value={row.status}
+                      onChange={(e) =>
+                        runAction(row.id, { action: 'status', status: e.target.value as EnquiryStatus })
+                      }
+                      className="field-input w-36 py-2 text-xs font-bold"
+                    >
+                      {STATUSES.filter((s) => s !== 'All').map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+
+                    {row.status !== 'Approved' && row.status !== 'Joined' && (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => runAction(row.id, { action: 'approve' })}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-cricket-green px-4 py-2 text-xs font-extrabold text-white hover:bg-cricket-green-dark disabled:opacity-60"
+                      >
+                        <Check className="h-4 w-4" />
+                        Approve
+                      </button>
+                    )}
+                    {row.status !== 'Rejected' && (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => runAction(row.id, { action: 'reject' })}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-extrabold text-red-700 hover:bg-red-100 disabled:opacity-60"
+                      >
+                        <X className="h-4 w-4" />
+                        Reject
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        )}
+      </div>
+      )}
+    </div>
+  );
+}

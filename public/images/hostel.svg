@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sree Jee Residential Cricket Hostel">
+  <defs>
+    <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#hbg)"/>
+  <rect x="44" y="44" width="712" height="412" rx="28" fill="url(#room)"/>
+  <!-- Windows -->
+  <rect x="92" y="92" width="160" height="120" rx="12" fill="#BFDBFE" stroke="#0B1F3A" stroke-width="4"/>
+  <line x1="172" y1="92" x2="172" y2="212" stroke="#0B1F3A" stroke-width="3"/>
+  <line x1="92" y1="152" x2="252" y2="152" stroke="#0B1F3A" stroke-width="3"/>
+  <!-- Beds -->
+  <rect x="92" y="290" width="240" height="106" rx="12" fill="#1D4ED8"/>
+  <rect x="104" y="268" width="76" height="32" rx="8" fill="#FFFFFF"/>
+  <rect x="92" y="346" width="240" height="50" rx="8" fill="#0B1F3A"/>
+  <rect x="372" y="290" width="240" height="106" rx="12" fill="#16A34A"/>
+  <rect x="384" y="268" width="76" height="32" rx="8" fill="#FFFFFF"/>
+  <rect x="372" y="346" width="240" height="50" rx="8" fill="#14532D"/>
+  <!-- Lockers -->
+  <rect x="646" y="138" width="74" height="258" rx="10" fill="#0B1F3A"/>
+  <line x1="658" y1="224" x2="708" y2="224" stroke="#64748B" stroke-width="2"/>
+  <line x1="658" y1="310" x2="708" y2="310" stroke="#64748B" stroke-width="2"/>
+  <circle cx="705" cy="182" r="4" fill="#F97316"/>
+  <circle cx="705" cy="268" r="4" fill="#F97316"/>
+  <!-- Badges -->
+  <rect x="300" y="88" width="310" height="38" rx="19" fill="#0B1F3A"/>
+  <text x="455" y="112" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="14" font-weight="800">HOSTEL • ~25 PLAYERS • ₹7,000/MO</text>
+  <text x="300" y="164" fill="#0B1F3A" font-family="system-ui,sans-serif" font-size="28" font-weight="800">Clean, Safe Campus Living</text>
+  <text x="300" y="196" fill="#475569" font-family="system-ui,sans-serif" font-size="16" font-weight="600">Meals • Study Hours • 24/7 Supervision • Lockers</text>
+  <text x="92" y="432" fill="#475569" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Upload real hostel photos anytime via Admin CMS</text>
+</svg>
