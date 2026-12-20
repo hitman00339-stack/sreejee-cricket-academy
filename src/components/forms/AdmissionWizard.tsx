@@ -212,32 +212,32 @@ export default function AdmissionWizard({
   }
 
   return (
-    <div className="bg-surface-canvas pb-20">
-      <section className="border-b border-slate-200/80 bg-surface-canvas py-12 md:py-16">
-        <div className="mx-auto max-w-2xl px-4 sm:px-6">
-          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
+    <div className="bg-surface-canvas pb-28 sm:pb-20">
+      <section className="border-b border-slate-200/80 bg-surface-canvas py-7 md:py-16">
+        <div className="mx-auto max-w-md px-4 sm:px-6 md:max-w-2xl">
+          <h1 className="font-heading text-[28px] font-extrabold leading-[1.15] tracking-tight text-navy-900 sm:text-4xl">
             {t.admission.title}
           </h1>
-          <p className="mt-2 text-base text-slate-600">{t.admission.sub}</p>
+          <p className="mt-1.5 text-[15px] text-slate-600 md:mt-2 md:text-base">{t.admission.sub}</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
+      <div className="mx-auto max-w-md px-4 pt-5 sm:px-6 md:max-w-2xl md:pt-8">
         {!isLiveDb && (
-          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900">
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900 md:mb-5 md:px-4 md:py-3">
             {t.common.demoNotice}
           </div>
         )}
 
         {/* Stepper */}
-        <ol className="mb-7 grid grid-cols-4 gap-2">
+        <ol className="mb-5 grid grid-cols-4 gap-1.5 md:mb-7 md:gap-2">
           {t.admission.steps.map((label, idx) => {
             const done = idx < step;
             const active = idx === step;
             return (
               <li key={label} className="text-center">
                 <div
-                  className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-xs font-extrabold transition ${
+                  className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold transition md:h-9 md:w-9 ${
                     done
                       ? 'bg-cricket-green text-white'
                       : active
@@ -248,7 +248,7 @@ export default function AdmissionWizard({
                   {done ? <Check className="h-4 w-4" /> : idx + 1}
                 </div>
                 <div
-                  className={`mt-1.5 text-[11px] font-bold sm:text-xs ${
+                  className={`mt-1 truncate text-[10px] font-bold sm:text-xs md:mt-1.5 ${
                     active ? 'text-navy-900' : 'text-slate-500'
                   }`}
                 >
@@ -259,7 +259,7 @@ export default function AdmissionWizard({
           })}
         </ol>
 
-        <form onSubmit={handleSubmit} className="overflow-x-clip rounded-2xl border border-slate-200/80 bg-white p-5 pb-24 shadow-sm sm:p-6" noValidate>
+        <form onSubmit={handleSubmit} className="overflow-x-clip rounded-2xl border border-slate-200/80 bg-white p-4 pb-6 shadow-sm sm:p-6" noValidate>
           {/* Honeypot */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="website_hp">Website</label>

@@ -55,7 +55,7 @@ export default function RollingCricketProgress() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] md:h-[3px]"
       aria-hidden="true"
     >
       <div className="h-full w-full bg-slate-200/40">
@@ -67,7 +67,7 @@ export default function RollingCricketProgress() {
       </div>
       <div
         ref={ballRef}
-        className="absolute -top-[5px] left-0 h-[14px] w-[14px] opacity-0 transition-opacity duration-200 will-change-transform motion-reduce:hidden"
+        className="absolute -top-[4px] left-0 h-3 w-3 opacity-0 transition-opacity duration-200 will-change-transform md:-top-[5px] md:h-[14px] md:w-[14px] motion-reduce:hidden"
         style={{ transform: 'translate3d(0, 0, 0)' }}
       >
         <CricketBallIcon className="h-full w-full drop-shadow-sm" />

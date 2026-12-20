@@ -71,18 +71,18 @@ export default function FloatingActions({
 
       {/* Swiggy / Blinkit style Sticky Mobile Bottom Action Dock (safe-area aware) */}
       <div
-        className={`mobile-bottom-dock safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-3 pt-2.5 shadow-[0_-10px_28px_-14px_rgba(11,31,58,0.28)] backdrop-blur-xl transition-all duration-200 lg:hidden ${
+        className={`mobile-bottom-dock safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-3 pt-2 shadow-[0_-8px_24px_-14px_rgba(11,31,58,0.24)] backdrop-blur-xl transition-all duration-200 lg:hidden ${
           hideMobileDock ? 'pointer-events-none translate-y-[120%] opacity-0' : 'translate-y-0 opacity-100'
         }`}
         aria-hidden={hideMobileDock}
       >
-        <div className="mx-auto flex max-w-md items-center gap-2.5">
+        <div className="mx-auto flex max-w-md items-center gap-2">
           <a
             href={`tel:${phone.replace(/\s+/g, '')}`}
             aria-label={t.common.callNow}
-            className="pressable inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-navy-50 text-navy-900"
+            className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-navy-50 text-navy-900"
           >
-            <Phone className="h-5 w-5" />
+            <Phone className="h-[18px] w-[18px]" />
           </a>
 
           <a
@@ -90,14 +90,14 @@ export default function FloatingActions({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.common.whatsappUs}
-            className="pressable inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cricket-green text-white shadow-whatsapp"
+            className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cricket-green text-white shadow-whatsapp"
           >
-            <MessageCircle className="h-5 w-5 fill-current" />
+            <MessageCircle className="h-[18px] w-[18px] fill-current" />
           </a>
 
           <Link
             href="/admission"
-            className="btn-primary h-12 flex-1 rounded-2xl px-4 py-0 text-sm font-extrabold"
+            className="btn-primary h-11 flex-1 rounded-xl px-4 py-0 text-sm font-extrabold"
           >
             <span>{lang === 'hi' ? 'अकादमी जॉइन करें' : 'Join Academy'}</span>
             <ArrowRight className="h-4 w-4" />

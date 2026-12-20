@@ -31,7 +31,7 @@ const WHY_ICONS = [Award, Users, Bed, Trophy];
 
 function HostelFacilityCard({ lang }: { lang: 'en' | 'hi' }) {
   return (
-    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-2xl border border-navy-800 bg-gradient-to-br from-navy-900 via-[#0E2E56] to-navy-950 p-6 text-white shadow-sm transition duration-300 hover:shadow-md sm:p-8">
+    <div className="relative flex aspect-[16/9] max-h-[196px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-navy-800 bg-gradient-to-br from-navy-900 via-[#0E2E56] to-navy-950 p-4 text-white shadow-sm transition duration-300 hover:shadow-md md:aspect-[16/10] md:max-h-none md:p-8">
       <svg
         viewBox="0 0 400 220"
         className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]"
@@ -46,24 +46,24 @@ function HostelFacilityCard({ lang }: { lang: 'en' | 'hi' }) {
         <rect x="224" y="118" width="124" height="44" rx="6" stroke="#F97316" strokeWidth="2" />
       </svg>
 
-      <div className="relative flex items-center gap-3">
+      <div className="relative flex items-center gap-2.5 md:gap-3">
         <img
           src="/images/sjca-logo.svg"
           alt="Sree Jee Cricket Academy"
-          width={40}
-          height={40}
-          className="h-10 w-10 object-contain"
+          width={36}
+          height={36}
+          className="h-8 w-8 object-contain md:h-10 md:w-10"
         />
-        <span className="text-sm font-bold text-slate-200">
+        <span className="text-xs font-bold text-slate-200 md:text-sm">
           {lang === 'hi' ? 'श्री जी आवासीय हॉस्टल' : 'Sree Jee Residential Hostel'}
         </span>
       </div>
 
       <div className="relative">
-        <div className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+        <div className="font-heading text-xl font-extrabold text-white md:text-3xl">
           {lang === 'hi' ? '~25 बेड • ₹7,000/माह' : '~25 Beds • ₹7,000/month'}
         </div>
-        <p className="mt-1.5 max-w-md text-sm text-slate-300">
+        <p className="mt-1 line-clamp-2 max-w-md text-xs text-slate-300 md:mt-1.5 md:line-clamp-none md:text-sm">
           {lang === 'hi'
             ? 'स्वच्छ कमरे, दैनिक भोजन, पढ़ाई का समय और सुबह-शाम की क्रिकेट ट्रेनिंग।'
             : 'Clean rooms, daily meals, fixed study hours, and double training sessions.'}
@@ -77,12 +77,13 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
   const { lang, t } = useLanguage();
   const { settings, gallery, testimonials } = data;
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [metricTab, setMetricTab] = useState<'wheel' | 'pace' | 'pitch'>('wheel');
   const heroScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const isCoarse = window.matchMedia?.('(pointer: coarse)').matches;
-    if (prefersReduced || isCoarse) return;
+    if (prefersReduced || isCoarse || window.innerWidth < 768) return;
 
     let rafId: number | null = null;
     const update = () => {
@@ -197,6 +198,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
 
   // Subtle desktop-only mouse parallax on the Hero photo frame
   const onHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.innerWidth < 768) return;
     if (window.matchMedia?.('(pointer: coarse)').matches) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -207,17 +209,17 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
 
   return (
     <div className="bg-white">
-      {/* HERO: Clean 2-col layout with dust particles, masked kinetic headline + parallax */}
+      {/* HERO: Compact mobile-first layout; full dust particles + parallax on desktop */}
       <section
         onMouseMove={onHeroMouseMove}
         onMouseLeave={() => setParallax({ x: 0, y: 0 })}
-        className="relative scroll-mt-24 overflow-x-clip border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14"
+        className="relative scroll-mt-20 overflow-x-clip border-b border-slate-200/80 bg-surface-canvas pb-10 pt-5 md:scroll-mt-28 md:pb-20 md:pt-14"
       >
         <MatchDayParticles />
-        <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+        <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 md:grid-cols-2 md:gap-10 lg:px-8">
           <div>
             <span
-              className="animate-hero-enter inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-cricket-green-dark"
+              className="animate-hero-enter inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-1 text-[11px] font-bold text-cricket-green-dark md:gap-2 md:px-3 md:text-xs"
               style={{ animationDelay: '0ms' }}
             >
               <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-cricket-green" aria-hidden="true" />
@@ -227,21 +229,21 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
               as="h1"
               immediate
               lines={splitHeadlineLines(t.home.heroTitle)}
-              className="mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+              className="mt-3 font-heading text-[28px] font-extrabold leading-[1.15] tracking-tight text-navy-900 sm:text-4xl md:mt-4 md:text-5xl"
             />
             <p
-              className="animate-hero-enter mt-4 max-w-lg text-base leading-relaxed text-slate-600"
-              style={{ animationDelay: '180ms' }}
+              className="animate-hero-enter mt-2.5 line-clamp-2 max-w-lg text-[15px] leading-relaxed text-slate-600 md:mt-4 md:line-clamp-none md:text-base"
+              style={{ animationDelay: '160ms' }}
             >
               {t.home.heroSub}
             </p>
             <div
-              className="animate-hero-enter mt-7 flex flex-col gap-3 sm:flex-row"
-              style={{ animationDelay: '250ms' }}
+              className="animate-hero-enter mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:gap-3 md:mt-7"
+              style={{ animationDelay: '220ms' }}
             >
               <Link
                 href="/admission"
-                className="btn-seam inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
+                className="btn-seam inline-flex h-11 items-center justify-center rounded-xl bg-cricket-orange px-4 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98] md:h-12 md:px-6"
               >
                 {t.common.joinAcademy}
               </Link>
@@ -249,10 +251,10 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="animate-wa-pulse-once inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-cricket-green px-6 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-cricket-green-dark active:scale-[0.98]"
+                className="animate-wa-pulse-once inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-cricket-green px-4 text-sm font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-cricket-green-dark active:scale-[0.98] md:h-12 md:gap-2 md:px-6"
               >
-                <MessageCircle className="h-4 w-4" />
-                {t.common.whatsappUs}
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span className="truncate">{t.common.whatsappUs}</span>
               </a>
             </div>
           </div>
@@ -261,7 +263,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
             <div
               className="animate-hero-media relative overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm"
               style={{
-                animationDelay: '140ms',
+                animationDelay: '120ms',
                 transform: parallax.x || parallax.y ? `translate3d(${parallax.x}px, ${parallax.y}px, 0)` : undefined,
                 transition: 'transform 280ms cubic-bezier(0.16, 1, 0.3, 1)',
               }}
@@ -269,16 +271,16 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
               <img
                 src="/images/hero.jpg"
                 alt="Players training in the turf nets at Sree Jee Cricket Academy"
-                className="animate-ken-burns aspect-[4/3] w-full object-cover object-center"
+                className="aspect-[16/10] max-h-[240px] w-full object-cover object-center md:animate-ken-burns md:aspect-[4/3] md:max-h-none"
               />
-              {/* Restrained, realistic turf floodlight sheen & stitched-ball delivery arc */}
+              {/* Floodlight glow & stitched-ball delivery arc desktop-only */}
               <div
-                className="animate-floodlight pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-amber-300/20 blur-2xl"
+                className="pointer-events-none absolute -right-10 -top-10 hidden h-40 w-40 rounded-full bg-amber-300/20 blur-2xl md:block md:animate-floodlight"
                 aria-hidden="true"
               />
               <svg
                 viewBox="0 0 360 120"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full opacity-75"
+                className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-20 w-full opacity-75 md:block"
                 fill="none"
                 aria-hidden="true"
               >
@@ -294,50 +296,56 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
           </div>
         </div>
 
-        {/* Clean 4-item Stats Strip with Count-Up */}
-        <div className="relative z-10 mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 divide-y divide-slate-200/80 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm md:grid-cols-4 md:divide-x md:divide-y-0">
+        {/* Compact 2x2 Stats on mobile; sleek unified 4-col bar on desktop */}
+        <div className="relative z-10 mx-auto mt-6 max-w-6xl px-4 sm:px-6 md:mt-10 lg:px-8">
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-0 md:divide-x md:divide-slate-200/80 md:overflow-hidden md:rounded-2xl md:border md:border-slate-200/80 md:bg-white md:shadow-sm">
             {t.home.stats.map((s, idx) => (
-              <Reveal key={s.label} delay={idx * 75} className="p-5 text-center sm:p-6">
+              <Reveal
+                key={s.label}
+                delay={idx * 60}
+                className="rounded-xl border border-slate-200/80 bg-white p-3.5 text-center shadow-sm md:rounded-none md:border-0 md:p-6 md:shadow-none"
+              >
                 <CountUp
                   value={s.value}
                   className="font-heading text-2xl font-extrabold text-navy-900 md:text-3xl"
                 />
-                <div className="mt-1 text-sm text-slate-500">{s.label}</div>
+                <div className="mt-0.5 text-xs text-slate-500 md:mt-1 md:text-sm">{s.label}</div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* INFINITE MARQUEE HIGHLIGHTS TICKER */}
-      <AchievementsMarquee items={marqueeItems} />
+      {/* INFINITE MARQUEE HIGHLIGHTS TICKER (Desktop-only to avoid mobile noise) */}
+      <div className="hidden md:block">
+        <AchievementsMarquee items={marqueeItems} />
+      </div>
 
-      {/* WHY CHOOSE US: 4 clean cards (2x2) */}
-      <section className="scroll-mt-24 py-14 md:scroll-mt-28 md:py-20">
+      {/* WHY CHOOSE US: Compact 2x2 on mobile; spacious 2x2 on desktop */}
+      <section className="scroll-mt-20 py-10 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-xl">
+          <Reveal className="mb-6 max-w-xl md:mb-10">
             <MaskedHeadline
               as="h2"
               lines={[t.home.whyTitle]}
-              className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl"
+              className="font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:text-3xl"
             />
-            <p className="mt-2 text-base leading-relaxed text-slate-600">{t.home.whySub}</p>
+            <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-slate-600 md:mt-2 md:line-clamp-none md:text-base">{t.home.whySub}</p>
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          <div className="grid grid-cols-2 gap-3 md:gap-6">
             {t.home.whyPoints.map((pt, idx) => {
               const Icon = WHY_ICONS[idx] || Award;
               return (
-                <Reveal key={pt.title} delay={idx * 80}>
-                  <div className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md active:scale-[0.98] sm:p-6">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-900 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:-rotate-3">
-                        <Icon className="h-5 w-5" />
+                <Reveal key={pt.title} delay={idx * 65}>
+                  <div className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 md:p-6 md:hover:-translate-y-1 md:hover:shadow-md">
+                    <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-900 transition-transform duration-200 md:h-10 md:w-10 md:group-hover:-translate-y-0.5 md:group-hover:-rotate-3">
+                        <Icon className="h-[18px] w-[18px] md:h-5 md:w-5" />
                       </span>
-                      <h3 className="font-heading text-lg font-bold text-navy-900">{pt.title}</h3>
+                      <h3 className="font-heading text-sm font-bold leading-snug text-navy-900 md:text-lg">{pt.title}</h3>
                     </div>
-                    <p className="mt-3 text-base leading-relaxed text-slate-600">{pt.desc}</p>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600 md:mt-3 md:line-clamp-none md:text-base">{pt.desc}</p>
                   </div>
                 </Reveal>
               );
@@ -346,43 +354,43 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* SVG PITCH LINE DIVIDER */}
-      <PitchLineDraw className="py-2" />
+      {/* SVG PITCH LINE DIVIDER (Desktop-only) */}
+      <PitchLineDraw className="hidden py-2 md:block" />
 
-      {/* PROGRAMS PREVIEW: 3 clean short cards with 3D Tilt */}
-      <section className="scroll-mt-24 border-y border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
+      {/* PROGRAMS PREVIEW: Mobile horizontal snap rail; desktop 3-col TiltCard grid */}
+      <section className="scroll-mt-20 border-y border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
+          <Reveal className="mb-6 flex items-end justify-between gap-3 md:mb-10">
+            <div className="min-w-0">
               <MaskedHeadline
                 as="h2"
                 lines={[t.home.programsTitle]}
-                className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl"
+                className="font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:text-3xl"
               />
-              <p className="mt-2 text-base text-slate-600">{t.home.programsSub}</p>
+              <p className="mt-1 line-clamp-1 text-[15px] text-slate-600 md:mt-2 md:line-clamp-none md:text-base">{t.home.programsSub}</p>
             </div>
             <Link
               href="/programs"
-              className="inline-flex h-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-navy-900 transition hover:bg-slate-50 active:scale-[0.98]"
+              className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-navy-900 transition hover:bg-slate-50 active:scale-[0.98] md:h-12 md:px-5 md:text-sm"
             >
               {t.common.viewAll}
             </Link>
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {t.home.programCards.map((card, idx) => (
-              <Reveal key={card.title} delay={idx * 80} className="h-full">
+              <Reveal key={card.title} delay={idx * 65} className="w-[78vw] max-w-[280px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none">
                 <TiltCard className="h-full">
-                  <div className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-6">
-                    <h3 className="font-heading text-lg font-bold text-navy-900">{card.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{card.desc}</p>
-                    <div className="mt-4 space-y-1 text-sm text-slate-500">
-                      <div>{card.meta}</div>
+                  <div className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md md:p-6">
+                    <h3 className="font-heading text-base font-bold text-navy-900 md:text-lg">{card.title}</h3>
+                    <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 md:mt-2 md:line-clamp-none md:text-sm">{card.desc}</p>
+                    <div className="mt-3 space-y-0.5 text-xs text-slate-500 md:mt-4 md:space-y-1 md:text-sm">
+                      <div className="truncate">{card.meta}</div>
                       <div className="font-bold tabular-nums text-navy-900">{card.fee}</div>
                     </div>
                     <Link
                       href={card.href}
-                      className="btn-sheen mt-5 inline-flex h-12 w-full items-center justify-center rounded-xl bg-navy-900 px-4 text-sm font-bold text-white transition hover:bg-navy-800 active:scale-[0.98]"
+                      className="btn-sheen mt-4 inline-flex h-11 w-full items-center justify-center rounded-xl bg-navy-900 px-4 text-sm font-bold text-white transition hover:bg-navy-800 active:scale-[0.98] md:mt-5 md:h-12"
                     >
                       {t.common.joinAcademy}
                     </Link>
@@ -395,36 +403,36 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
       </section>
 
       {/* COACH RAJ YADAV WITH SLIDE-UP BIO DRAWER */}
-      <section className="scroll-mt-24 py-14 md:scroll-mt-28 md:py-20">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-12 md:gap-12 lg:px-8">
+      <section className="scroll-mt-20 py-10 md:scroll-mt-28 md:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 md:grid-cols-12 md:gap-12 lg:px-8">
           <Reveal variant="slide-left" className="md:col-span-5">
             <CoachBioDrawer lang={lang} />
           </Reveal>
 
-          <Reveal variant="slide-right" delay={100} className="md:col-span-7">
+          <Reveal variant="slide-right" delay={80} className="md:col-span-7">
             <MaskedHeadline
               as="h2"
               lines={[t.home.coachTitle]}
-              className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl"
+              className="font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:text-3xl"
             />
-            <p className="mt-1.5 text-sm font-semibold text-cricket-orange-dark">
+            <p className="mt-1 text-xs font-semibold text-cricket-orange-dark md:mt-1.5 md:text-sm">
               {lang === 'hi'
                 ? 'मुख्य कोच • लेवल 1 प्रमाणित • 5+ वर्षों का अनुभव'
                 : 'Head Coach • Level 1 Certified • 5+ Years Experience'}
             </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+            <p className="mt-3 line-clamp-3 max-w-xl text-[15px] leading-relaxed text-slate-600 md:mt-4 md:line-clamp-none md:text-base">
               {t.home.coachCopy}
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:gap-3 md:mt-7">
               <Link
                 href="/about"
-                className="btn-sheen inline-flex h-12 items-center justify-center rounded-xl bg-navy-900 px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-navy-800 active:scale-[0.98]"
+                className="btn-sheen inline-flex h-11 items-center justify-center rounded-xl bg-navy-900 px-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-navy-800 active:scale-[0.98] md:h-12 md:px-6"
               >
                 {t.common.learnMore}
               </Link>
               <Link
                 href="/trial"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-navy-900 transition hover:bg-slate-50 active:scale-[0.98]"
+                className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-navy-900 transition hover:bg-slate-50 active:scale-[0.98] md:h-12 md:px-6"
               >
                 {t.common.bookFreeTrial}
               </Link>
@@ -433,22 +441,64 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* CRICKET TRAINING ANALYTICS (Wagon Wheel, Bowling Gauge, Pitch Heatmap) */}
-      <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
+      {/* CRICKET TRAINING ANALYTICS: Mobile segmented tabs (1 chart at a time); Desktop 3-col grid */}
+      <section className="scroll-mt-20 border-t border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-xl">
+          <Reveal className="mb-5 max-w-xl md:mb-10">
             <MaskedHeadline
               as="h2"
-              lines={[lang === 'hi' ? 'संरचित अभ्यास व कौशल मानक' : 'Structured Training Metrics']}
-              className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl"
+              lines={[lang === 'hi' ? 'संरचित अभ्यास व कौशल मानक' : 'Training Metrics']}
+              className="font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:text-3xl"
             />
-            <p className="mt-2 text-base leading-relaxed text-slate-600">
+            <p className="mt-1 line-clamp-2 text-[15px] leading-relaxed text-slate-600 md:mt-2 md:line-clamp-none md:text-base">
               {lang === 'hi'
                 ? 'शॉट ज़ोन, बॉलिंग गति लक्ष्य और लाइन-लेंथ ड्रिल्स हर हफ्ते ट्रैक किए जाते हैं।'
                 : 'Shot selection, pace benchmarks, and line-length zones drilled systematically.'}
             </p>
           </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+
+          {/* Mobile: Compact Segmented Tabs (shows 1 widget at a time) */}
+          <div className="md:hidden">
+            <div
+              className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1"
+              role="tablist"
+              aria-label="Training metrics"
+            >
+              {(
+                [
+                  { id: 'wheel', label: lang === 'hi' ? 'शॉट ज़ोन' : 'Shot Zones' },
+                  { id: 'pace', label: lang === 'hi' ? 'गति लक्ष्य' : 'Pace' },
+                  { id: 'pitch', label: lang === 'hi' ? 'पिच मैप' : 'Pitch Map' },
+                ] as const
+              ).map((tab) => {
+                const active = metricTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setMetricTab(tab.id)}
+                    className={`min-h-[38px] rounded-lg px-2 text-xs font-bold transition ${
+                      active
+                        ? 'bg-navy-900 text-white shadow-sm'
+                        : 'text-slate-600 hover:text-navy-900'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div>
+              {metricTab === 'wheel' && <WagonWheel lang={lang} />}
+              {metricTab === 'pace' && <BowlingGauge lang={lang} targetKmh={128} />}
+              {metricTab === 'pitch' && <PitchHeatmap lang={lang} />}
+            </div>
+          </div>
+
+          {/* Desktop: Full 3-column analytics row */}
+          <div className="hidden md:grid md:grid-cols-3 md:gap-6">
             <Reveal delay={0} className="h-full">
               <WagonWheel lang={lang} />
             </Reveal>
@@ -462,7 +512,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* PINNED HORIZONTAL SCROLL FACILITY GALLERY */}
+      {/* FACILITY GALLERY: Compact swipe rail on mobile; pinned scroll rail on desktop */}
       <HorizontalFacilityRail
         heading={lang === 'hi' ? 'मैदान पर एक नज़र' : 'Inside Our Ground'}
         subheading={
@@ -473,40 +523,48 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         scrollHint={lang === 'hi' ? 'देखने के लिए स्क्रॉल करें →' : 'Scroll to explore →'}
         slides={facilitySlides}
       />
+      <div className="bg-surface-canvas pb-8 pt-1 text-center md:hidden">
+        <Link
+          href="/gallery"
+          className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-navy-900 transition active:scale-[0.98]"
+        >
+          {lang === 'hi' ? 'पूरी गैलरी देखें →' : 'Open Full Gallery →'}
+        </Link>
+      </div>
 
-      {/* SVG PITCH LINE DIVIDER */}
-      <PitchLineDraw className="py-2" />
+      {/* SVG PITCH LINE DIVIDER (Desktop-only) */}
+      <PitchLineDraw className="hidden py-2 md:block" />
 
       {/* HOSTEL PREVIEW */}
-      <section className="scroll-mt-24 border-y border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
+      <section className="scroll-mt-20 border-y border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-28 md:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
           <Reveal variant="scale-in">
             <HostelFacilityCard lang={lang} />
           </Reveal>
 
-          <Reveal delay={90}>
+          <Reveal delay={70}>
             <MaskedHeadline
               as="h2"
               lines={[t.home.hostelTitle]}
-              className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl"
+              className="font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:text-3xl"
             />
-            <p className="mt-3 text-base leading-relaxed text-slate-600">{t.home.hostelSub}</p>
-            <ul className="mt-5 space-y-3 text-base text-slate-700">
+            <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-slate-600 md:mt-3 md:line-clamp-none md:text-base">{t.home.hostelSub}</p>
+            <ul className="mt-4 space-y-2 text-sm text-slate-700 md:mt-5 md:space-y-3 md:text-base">
               {t.home.hostelHighlights.map((item, idx) => (
                 <li
                   key={item}
-                  className="animate-hero-enter flex items-start gap-2.5"
-                  style={{ animationDelay: `${idx * 70}ms` }}
+                  className="animate-hero-enter flex items-start gap-2 md:gap-2.5"
+                  style={{ animationDelay: `${idx * 55}ms` }}
                 >
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-cricket-green" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-cricket-green md:mt-1" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-7">
+            <div className="mt-5 md:mt-7">
               <Link
                 href="/hostel"
-                className="btn-sheen inline-flex h-12 items-center justify-center rounded-xl bg-navy-900 px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-navy-800 active:scale-[0.98]"
+                className="btn-sheen inline-flex h-11 w-full items-center justify-center rounded-xl bg-navy-900 px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-navy-800 active:scale-[0.98] sm:w-auto md:h-12"
               >
                 {t.common.viewHostel}
               </Link>
@@ -515,10 +573,10 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* GALLERY PREVIEW: Exact 6 balanced real photos (3x2 desktop, 2x3 mobile) */}
+      {/* GALLERY PREVIEW: Desktop-only (mobile already gets the sleek 6-photo swipe rail above) */}
       <section
         id="gallery"
-        className="scroll-mt-24 py-14 pt-16 md:scroll-mt-28 md:py-20 md:pt-20"
+        className="hidden scroll-mt-24 py-14 pt-16 md:block md:scroll-mt-28 md:py-20 md:pt-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -575,26 +633,26 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
+      {/* TESTIMONIALS: Mobile horizontal snap rail (1 card at a time); desktop 2-col */}
+      <section className="scroll-mt-20 border-t border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
+          <Reveal className="mb-6 md:mb-10">
             <MaskedHeadline
               as="h2"
               lines={[t.home.testimonialsTitle]}
-              className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl"
+              className="font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:text-3xl"
             />
           </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {testimonials.slice(0, 2).map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 85}>
-                <article className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6">
-                  <p className="flex-1 text-base leading-relaxed text-slate-700">
+              <Reveal key={item.id} delay={idx * 70} className="w-[84vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none">
+                <article className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 md:p-6 md:hover:-translate-y-1 md:hover:shadow-md">
+                  <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-slate-700 md:line-clamp-none md:text-base">
                     &ldquo;{lang === 'hi' ? item.quote_hi || item.quote : item.quote}&rdquo;
                   </p>
-                  <div className="mt-4 text-sm font-bold text-navy-900">
+                  <div className="mt-3 text-xs font-bold text-navy-900 md:mt-4 md:text-sm">
                     {lang === 'hi' ? item.author_name_hi || item.author_name : item.author_name}
-                    <span className="ml-2 font-normal text-slate-500">
+                    <span className="ml-1.5 font-normal text-slate-500 md:ml-2">
                       {item.role === 'parent'
                         ? lang === 'hi' ? '• अभिभावक' : '• Parent'
                         : lang === 'hi' ? '• खिलाड़ी' : '• Student'}
@@ -608,17 +666,17 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-navy-900 py-14 text-white md:py-20">
-        <Reveal className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+      <section className="bg-navy-900 py-10 text-white md:py-20">
+        <Reveal className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-4 sm:px-6 md:flex-row md:items-center md:gap-6 lg:px-8">
           <div>
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-white md:text-3xl">
+            <h2 className="font-heading text-[22px] font-bold leading-tight tracking-tight text-white md:text-3xl">
               {t.home.ctaTitle}
             </h2>
-            <p className="mt-2 text-base text-slate-300">{t.home.ctaSub}</p>
+            <p className="mt-1.5 text-[15px] text-slate-300 md:mt-2 md:text-base">{t.home.ctaSub}</p>
           </div>
           <Link
             href="/trial"
-            className="btn-seam inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-cricket-orange px-7 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
+            className="btn-seam inline-flex h-11 w-full shrink-0 items-center justify-center rounded-xl bg-cricket-orange px-7 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98] sm:w-auto md:h-12"
           >
             {t.common.bookFreeTrial}
           </Link>

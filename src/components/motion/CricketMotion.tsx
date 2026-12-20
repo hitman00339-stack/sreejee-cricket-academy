@@ -59,6 +59,8 @@ export function MatchDayParticles({ className = '' }: { className?: string }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (window.innerWidth < 768) return;
+    if (window.matchMedia?.('(pointer: coarse)').matches) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = canvas.getContext('2d');
@@ -69,7 +71,7 @@ export function MatchDayParticles({ className = '' }: { className?: string }) {
     let width = 0;
     let height = 0;
 
-    const count = window.innerWidth < 640 ? 15 : 22;
+    const count = 22;
     const motes = Array.from({ length: count }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
@@ -156,13 +158,13 @@ export function MatchDayParticles({ className = '' }: { className?: string }) {
 
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      {/* Two subtle warm floodlight flares */}
-      <div className="animate-floodlight absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl" />
+      {/* Subtle static light tint on mobile; animated flares & particles desktop-only */}
+      <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-amber-300/15 blur-3xl md:animate-floodlight md:-right-24 md:-top-24 md:h-72 md:w-72 md:bg-amber-300/20" />
       <div
-        className="animate-floodlight absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-cricket-green/10 blur-3xl"
+        className="hidden md:block md:animate-floodlight md:absolute md:-bottom-24 md:-left-16 md:h-64 md:w-64 md:rounded-full md:bg-cricket-green/10 md:blur-3xl"
         style={{ animationDelay: '3s' }}
       />
-      <canvas ref={canvasRef} className="h-full w-full" />
+      <canvas ref={canvasRef} className="hidden h-full w-full md:block" />
     </div>
   );
 }
@@ -223,6 +225,7 @@ export function TiltCard({
   const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.innerWidth < 768) return;
     if (window.matchMedia?.('(pointer: coarse)').matches) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const el = cardRef.current;
@@ -269,12 +272,12 @@ export function AchievementsMarquee({ items }: { items: string[] }) {
   const loop = [...items, ...items];
   return (
     <div
-      className="group relative overflow-hidden border-y border-navy-800 bg-navy-900 py-3.5 text-white"
+      className="group relative overflow-hidden border-y border-navy-800 bg-navy-900 py-2.5 text-white md:py-3.5"
       aria-label="Academy highlights ticker"
     >
-      <div className="sj-marquee-track flex w-max items-center gap-8 px-4 group-hover:[animation-play-state:paused]">
+      <div className="sj-marquee-track flex w-max items-center gap-6 px-4 group-hover:[animation-play-state:paused] md:gap-8">
         {loop.map((text, idx) => (
-          <span key={`${text}-${idx}`} className="inline-flex shrink-0 items-center gap-3 text-sm font-semibold tracking-wide text-slate-100">
+          <span key={`${text}-${idx}`} className="inline-flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-100 md:gap-3 md:text-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-cricket-orange" aria-hidden="true" />
             {text}
           </span>
@@ -305,18 +308,18 @@ export function WagonWheel({ lang }: { lang: 'en' | 'hi' }) {
       ref={ref}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
+      className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 md:p-6 md:hover:-translate-y-1 md:hover:shadow-md"
     >
       <div>
-        <h3 className="font-heading text-lg font-bold text-navy-900">
+        <h3 className="font-heading text-base font-bold text-navy-900 md:text-lg">
           {lang === 'hi' ? '360° शॉट सिलेक्शन (वैगन व्हील)' : '360° Batting Wagon Wheel'}
         </h3>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-0.5 text-xs text-slate-500 md:mt-1 md:text-sm">
           {lang === 'hi' ? 'हर दिशा में शांत और संतुलित शॉट अभ्यास।' : 'Structured stroke-play zones practiced weekly.'}
         </p>
       </div>
 
-      <svg viewBox="0 0 220 220" className="mx-auto mt-4 h-44 w-44" role="img" aria-label="Cricket Wagon Wheel">
+      <svg viewBox="0 0 220 220" className="mx-auto mt-3 h-36 w-36 md:mt-4 md:h-44 md:w-44" role="img" aria-label="Cricket Wagon Wheel">
         <circle cx="110" cy="110" r="96" fill="#0B2545" />
         <circle cx="110" cy="110" r="90" fill="#14532D" fillOpacity="0.92" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.5" />
         <circle cx="110" cy="110" r="52" fill="none" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="4 4" />
@@ -374,19 +377,19 @@ export function BowlingGauge({ lang, targetKmh = 128 }: { lang: 'en' | 'hi'; tar
   return (
     <div
       ref={ref}
-      className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
+      className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 md:p-6 md:hover:-translate-y-1 md:hover:shadow-md"
     >
       <div>
-        <h3 className="font-heading text-lg font-bold text-navy-900">
+        <h3 className="font-heading text-base font-bold text-navy-900 md:text-lg">
           {lang === 'hi' ? 'पेस व रिदम ट्रेनिंग लक्ष्य' : 'Pace & Rhythm Benchmark'}
         </h3>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-0.5 text-xs text-slate-500 md:mt-1 md:text-sm">
           {lang === 'hi' ? 'अंडर-19 फास्ट बॉलिंग लक्ष्य रेंज (120–135 km/h)।' : 'Senior fast-bowling intensity band (120–135 km/h).'}
         </p>
       </div>
 
-      <div className="relative mx-auto mt-4 flex h-44 w-48 flex-col items-center justify-center">
-        <svg viewBox="0 0 200 130" className="h-36 w-48" role="img" aria-label="Bowling speed gauge">
+      <div className="relative mx-auto mt-3 flex h-36 w-44 flex-col items-center justify-center md:mt-4 md:h-44 md:w-48">
+        <svg viewBox="0 0 200 130" className="h-32 w-44 md:h-36 md:w-48" role="img" aria-label="Bowling speed gauge">
           <defs>
             <linearGradient id="sjGaugeGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#16A34A" />
@@ -433,18 +436,18 @@ export function PitchHeatmap({ lang }: { lang: 'en' | 'hi' }) {
   return (
     <div
       ref={ref}
-      className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
+      className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-200 md:p-6 md:hover:-translate-y-1 md:hover:shadow-md"
     >
       <div>
-        <h3 className="font-heading text-lg font-bold text-navy-900">
+        <h3 className="font-heading text-base font-bold text-navy-900 md:text-lg">
           {lang === 'hi' ? 'लाइन और लेंथ हीटमैप' : 'Line & Length Pitch Map'}
         </h3>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-0.5 text-xs text-slate-500 md:mt-1 md:text-sm">
           {lang === 'hi' ? 'लक्षित ड्रिल ज़ोन: गुड लेंथ, यॉर्कर व बाउंसर।' : 'Focused target zones drilled every net session.'}
         </p>
       </div>
 
-      <svg viewBox="0 0 220 190" className="mx-auto mt-4 h-44 w-48" role="img" aria-label="Pitch heatmap">
+      <svg viewBox="0 0 220 190" className="mx-auto mt-3 h-36 w-44 md:mt-4 md:h-44 md:w-48" role="img" aria-label="Pitch heatmap">
         {/* Outfield strip */}
         <rect x="16" y="10" width="188" height="170" rx="14" fill="#14532D" />
         {/* 22-yard pitch */}
@@ -550,46 +553,46 @@ export function HorizontalFacilityRail({
   return (
     <section
       ref={sectionRef}
-      className="scroll-mt-24 border-y border-slate-200/80 bg-surface-canvas py-14 lg:h-[250vh] lg:py-0 motion-reduce:lg:h-auto motion-reduce:lg:py-14"
+      className="scroll-mt-20 border-y border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-24 md:py-14 lg:h-[250vh] lg:py-0 motion-reduce:lg:h-auto motion-reduce:lg:py-14"
     >
       <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden motion-reduce:lg:static motion-reduce:lg:h-auto motion-reduce:lg:overflow-visible">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
+              <h2 className="font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:text-3xl">
                 {heading}
               </h2>
-              <p className="mt-1.5 text-base text-slate-600">{subheading}</p>
+              <p className="mt-1 line-clamp-2 text-[15px] text-slate-600 md:mt-1.5 md:line-clamp-none md:text-base">{subheading}</p>
             </div>
             <span className="hidden text-xs font-bold uppercase tracking-wider text-slate-400 lg:inline motion-reduce:lg:hidden">
               {scrollHint}
             </span>
           </div>
 
-          <div className="no-scrollbar -mx-4 mt-8 overflow-x-auto px-4 pb-2 snap-x snap-mandatory lg:mx-0 lg:overflow-visible lg:px-0 motion-reduce:lg:overflow-x-auto">
+          <div className="no-scrollbar -mx-4 mt-6 overflow-x-auto px-4 pb-2 snap-x snap-mandatory md:mt-8 lg:mx-0 lg:overflow-visible lg:px-0 motion-reduce:lg:overflow-x-auto">
             <div
               ref={trackRef}
-              className="flex gap-4 will-change-transform lg:w-max lg:gap-6"
+              className="flex gap-3 will-change-transform md:gap-4 lg:w-max lg:gap-6"
             >
               {slides.map((s) => (
                 <article
                   key={s.title}
-                  className="group relative w-[80vw] max-w-[360px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm lg:w-[400px] lg:max-w-none"
+                  className="group relative w-[78vw] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm md:max-w-[340px] lg:w-[400px] lg:max-w-none lg:bg-navy-900"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-navy-900">
                     <img
                       src={s.image}
                       alt={s.title}
                       loading="lazy"
                       decoding="async"
-                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] ${
+                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:group-hover:scale-[1.06] ${
                         s.position || 'object-center'
                       }`}
                     />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-navy-950/92 via-navy-950/60 to-transparent p-5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
-                    <h3 className="font-heading text-lg font-bold text-white">{s.title}</h3>
-                    <p className="mt-1 text-sm text-slate-200">{s.subtitle}</p>
+                  <div className="p-3.5 lg:absolute lg:inset-x-0 lg:bottom-0 lg:translate-y-2 lg:bg-gradient-to-t lg:from-navy-950/92 lg:via-navy-950/60 lg:to-transparent lg:p-5 lg:transition-transform lg:duration-300 lg:ease-[cubic-bezier(0.16,1,0.3,1)] lg:group-hover:translate-y-0">
+                    <h3 className="font-heading text-sm font-bold text-navy-900 lg:text-lg lg:text-white">{s.title}</h3>
+                    <p className="mt-0.5 line-clamp-1 text-xs text-slate-500 lg:mt-1 lg:line-clamp-none lg:text-sm lg:text-slate-200">{s.subtitle}</p>
                   </div>
                 </article>
               ))}
@@ -618,7 +621,7 @@ export function CoachBioDrawer({ lang }: { lang: 'en' | 'hi' }) {
         alt="Coach Raj Yadav (Sherra) inside Sree Jee Cricket Academy nets"
         loading="lazy"
         decoding="async"
-        className={`aspect-[4/5] w-full object-cover object-[50%_28%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`aspect-[16/10] max-h-[260px] w-full object-cover object-[50%_24%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:aspect-[4/5] md:max-h-none md:object-[50%_28%] ${
           open ? 'scale-[1.04]' : 'scale-100'
         }`}
       />
@@ -642,33 +645,33 @@ export function CoachBioDrawer({ lang }: { lang: 'en' | 'hi' }) {
 
       {/* Smooth Slide-Up Bio Drawer */}
       <div
-        className={`absolute inset-x-0 bottom-0 z-10 rounded-t-2xl border-t border-white/15 bg-navy-950/95 p-5 pb-16 text-white backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`absolute inset-x-0 bottom-0 z-10 rounded-t-2xl border-t border-white/15 bg-navy-950/95 p-3.5 pb-12 text-white backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:p-5 md:pb-16 ${
           open ? 'translate-y-0' : 'translate-y-[102%]'
         }`}
       >
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cricket-orange">
+        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cricket-orange md:gap-2 md:text-xs">
           <Award className="h-3.5 w-3.5" />
           {lang === 'hi' ? 'लेवल 1 प्रमाणित • 5+ वर्ष' : 'Level 1 Certified • 5+ Years'}
         </div>
-        <h3 className="mt-1.5 font-heading text-lg font-extrabold text-white">
+        <h3 className="mt-1 font-heading text-base font-extrabold text-white md:mt-1.5 md:text-lg">
           Raj Yadav (Sherra)
         </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+        <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-300 md:mt-1.5 md:line-clamp-none md:text-sm">
           {lang === 'hi'
             ? 'केवल सर्टिफिकेट नहीं — हर बच्चे की तकनीक, फिटनेस और शांत मैच सोच पर रोज़ व्यक्तिगत मार्गदर्शन।'
             : 'Coaching beyond certification: hands-on ground mentoring focused on clean basics, fitness, and calm match temperament.'}
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-2.5 text-center">
-          <div className="rounded-xl bg-white/10 p-2.5">
-            <div className="font-heading text-lg font-extrabold tabular-nums text-white">35+</div>
-            <div className="text-[11px] text-slate-300">{lang === 'hi' ? 'सक्रिय खिलाड़ी' : 'Active Players'}</div>
+        <div className="mt-2.5 grid grid-cols-2 gap-2 text-center md:mt-4 md:gap-2.5">
+          <div className="rounded-xl bg-white/10 p-1.5 md:p-2.5">
+            <div className="font-heading text-base font-extrabold tabular-nums text-white md:text-lg">35+</div>
+            <div className="text-[10px] text-slate-300 md:text-[11px]">{lang === 'hi' ? 'सक्रिय खिलाड़ी' : 'Active Players'}</div>
           </div>
-          <div className="rounded-xl bg-white/10 p-2.5">
-            <div className="flex items-center justify-center gap-1 font-heading text-lg font-extrabold text-cricket-green">
-              <ShieldCheck className="h-4 w-4" />
+          <div className="rounded-xl bg-white/10 p-1.5 md:p-2.5">
+            <div className="flex items-center justify-center gap-1 font-heading text-base font-extrabold text-cricket-green md:text-lg">
+              <ShieldCheck className="h-3.5 w-3.5 md:h-4 md:w-4" />
               <span>25</span>
             </div>
-            <div className="text-[11px] text-slate-300">{lang === 'hi' ? 'हॉस्टल बेड' : 'Hostel Beds'}</div>
+            <div className="text-[10px] text-slate-300 md:text-[11px]">{lang === 'hi' ? 'हॉस्टल बेड' : 'Hostel Beds'}</div>
           </div>
         </div>
       </div>

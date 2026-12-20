@@ -89,17 +89,17 @@ export default function SiteHeader({
         scrolled ? 'shadow-sm' : ''
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2.5 px-4 sm:px-6 md:h-16 md:gap-3 lg:px-8">
+        <Link href="/" className="flex min-w-0 items-center gap-2 md:gap-2.5" onClick={() => setOpen(false)}>
           <img
             src="/images/sjca-logo.svg"
             alt="Sree Jee Cricket Academy crest"
             width={40}
             height={40}
-            className="h-10 w-10 shrink-0 object-contain"
+            className="h-9 w-9 shrink-0 object-contain md:h-10 md:w-10"
           />
           <div className="min-w-0 leading-tight">
-            <span className="block truncate font-heading text-sm font-extrabold text-navy-900 sm:text-[15px]">
+            <span className="block truncate font-heading text-[13px] font-extrabold text-navy-900 sm:text-[15px]">
               {brandDisplay}
             </span>
             <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
@@ -140,12 +140,12 @@ export default function SiteHeader({
         </div>
 
         {/* Mobile Right */}
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
           <LanguagePill />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy-900"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy-900"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -156,14 +156,14 @@ export default function SiteHeader({
 
       {/* Mobile Menu */}
       {open ? (
-        <div className="fixed inset-x-0 bottom-0 top-16 z-50 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-14 z-50 md:top-16 lg:hidden">
           <div
             className="fixed inset-0 bg-navy-950/30"
             onClick={() => setOpen(false)}
             aria-hidden="true"
           />
           <nav
-            className="sheet-scroll animate-drawer-down relative max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-8 pt-2 shadow-xl"
+            className="sheet-scroll animate-drawer-down relative max-h-[calc(100dvh-56px)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-8 pt-2 shadow-xl md:max-h-[calc(100dvh-64px)]"
             aria-label="Mobile Navigation"
           >
             <div className="flex flex-col divide-y divide-slate-100">

@@ -113,16 +113,16 @@ export default function AdminTrialsClient({
           rows.map((tr) => {
             const busy = busyId === tr.id;
             return (
-              <article key={tr.id} className="animate-hero-enter card-surface flex flex-col gap-4 p-5 transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-extrabold text-navy-900">{tr.student_name}</h2>
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${STATUS_BADGE[tr.status]}`}>
+              <article key={tr.id} className="animate-hero-enter card-surface flex flex-col gap-3 p-4 transition md:p-5 sm:flex-row sm:items-center sm:justify-between md:hover:shadow-md">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
+                    <h2 className="font-heading text-base font-extrabold text-navy-900">{tr.student_name}</h2>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold md:px-2.5 md:text-[11px] ${STATUS_BADGE[tr.status]}`}>
                       {tr.status}
                     </span>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-600">
-                    <span>Parent: {tr.parent_name}</span>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-medium text-slate-600 md:gap-x-4">
+                    <span>{tr.parent_name}</span>
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5 text-cricket-orange" />
                       {tr.date}
@@ -132,13 +132,13 @@ export default function AdminTrialsClient({
                       {tr.slot}
                     </span>
                   </div>
-                  {tr.notes && <p className="mt-2 text-xs text-slate-500">Note: {tr.notes}</p>}
+                  {tr.notes && <p className="mt-1.5 line-clamp-1 text-xs text-slate-500 md:mt-2 md:line-clamp-none">Note: {tr.notes}</p>}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={`tel:+${tr.phone}`}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-navy-900 hover:bg-navy-50"
+                    className="inline-flex h-10 items-center gap-1 rounded-xl border border-slate-200 px-3 text-xs font-bold text-navy-900 hover:bg-navy-50"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     Call
@@ -150,17 +150,17 @@ export default function AdminTrialsClient({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-xl bg-cricket-green px-3 py-2 text-xs font-bold text-white hover:bg-cricket-green-dark"
+                    className="inline-flex h-10 items-center gap-1 rounded-xl bg-cricket-green px-3 text-xs font-bold text-white hover:bg-cricket-green-dark"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
-                    Confirm WA
+                    WhatsApp
                   </a>
                   {tr.status === 'Requested' && (
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => updateStatus(tr.id, 'Confirmed')}
-                      className="inline-flex items-center gap-1 rounded-xl bg-navy-900 px-3 py-2 text-xs font-bold text-white hover:bg-navy-800 disabled:opacity-60"
+                      className="inline-flex h-10 items-center gap-1 rounded-xl bg-navy-900 px-3.5 text-xs font-bold text-white hover:bg-navy-800 disabled:opacity-60"
                     >
                       <Check className="h-3.5 w-3.5" />
                       Confirm
@@ -172,15 +172,16 @@ export default function AdminTrialsClient({
                         type="button"
                         disabled={busy}
                         onClick={() => updateStatus(tr.id, 'Completed')}
-                        className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-60"
+                        className="inline-flex h-10 items-center gap-1 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-60"
                       >
                         Done
                       </button>
                       <button
                         type="button"
                         disabled={busy}
+                        aria-label="Cancel trial"
                         onClick={() => updateStatus(tr.id, 'Cancelled')}
-                        className="inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-60"
+                        className="inline-flex h-10 items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-60"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>

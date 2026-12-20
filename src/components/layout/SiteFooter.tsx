@@ -11,8 +11,8 @@ export default function SiteFooter({ settings }: { settings: AcademySettings }) 
   const hours = lang === 'hi' ? settings.working_hours_hi : settings.working_hours;
 
   return (
-    <footer className="border-t border-navy-800 bg-navy-950 pb-28 pt-14 text-slate-300 lg:pb-12">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+    <footer className="border-t border-navy-800 bg-navy-950 pb-24 pt-10 text-slate-300 md:pt-14 lg:pb-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-3 md:gap-10 lg:px-8">
         <div>
           <div className="flex items-center gap-3.5">
             <img

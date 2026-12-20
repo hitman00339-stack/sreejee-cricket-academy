@@ -70,16 +70,16 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
 
   return (
     <div className="bg-white pb-16">
-      <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
+      <section className="scroll-mt-20 border-b border-slate-200/80 bg-surface-canvas pb-8 pt-6 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <MaskedHeadline
             as="h1"
             immediate
             lines={[t.gallery.title]}
-            className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+            className="font-heading text-[28px] font-extrabold leading-[1.15] tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
           />
           <p
-            className="animate-hero-enter mt-3 max-w-2xl text-base leading-relaxed text-slate-600"
+            className="animate-hero-enter mt-2.5 line-clamp-2 max-w-2xl text-[15px] leading-relaxed text-slate-600 md:mt-3 md:line-clamp-none md:text-base"
             style={{ animationDelay: '80ms' }}
           >
             {t.gallery.sub}
@@ -87,7 +87,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 md:pt-10 lg:px-8">
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {categories.map((cat) => {
             const active = filter === cat;
@@ -100,9 +100,9 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
                   setFilter(cat);
                   setActiveIndex(null);
                 }}
-                className={`min-h-[42px] shrink-0 rounded-full px-5 text-sm font-semibold transition-all duration-200 active:scale-[0.96] ${
+                className={`min-h-[38px] shrink-0 rounded-full px-4 text-xs font-semibold transition-all duration-200 active:scale-[0.96] md:min-h-[42px] md:px-5 md:text-sm ${
                   active
-                    ? 'scale-[1.02] bg-navy-900 text-white shadow-sm'
+                    ? 'bg-navy-900 text-white shadow-sm md:scale-[1.02]'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -112,26 +112,27 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
           })}
         </div>
 
-        <div key={filter} className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
+        <div key={filter} className="mt-5 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
           {filtered.map((item, idx) => {
             const caption = lang === 'hi' ? item.caption_hi || item.caption : item.caption;
             return (
-              <Reveal key={item.id} variant="scale-in" delay={idx * 60}>
+              <Reveal key={item.id} variant="scale-in" delay={idx * 45}>
                 <button
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className="group block w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md active:scale-[0.98]"
+                  className="group block w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition duration-200 active:scale-[0.98] md:hover:-translate-y-1 md:hover:shadow-md"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-navy-900">
                     <SmoothImage
                       src={item.thumbnail_url || item.url}
                       alt={caption}
-                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] ${
+                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover:scale-[1.06] ${
                         item.url.includes('coach.jpg') ? 'object-[50%_28%]' : 'object-center'
                       }`}
                     />
+                    {/* Desktop-only hover gradient cue (keeps mobile photos completely unobstructed) */}
                     <div
-                      className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent px-3 pb-2.5 pt-8 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent px-3 pb-2.5 pt-8 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:block md:group-hover:translate-y-0 md:group-focus-visible:translate-y-0"
                       aria-hidden="true"
                     >
                       <span className="text-xs font-bold tracking-wide text-amber-200">
@@ -140,11 +141,11 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
                     </div>
                     {item.type === 'video' && (
                       <span className="absolute inset-0 flex items-center justify-center bg-navy-950/35">
-                        <PlayCircle className="h-12 w-12 text-white" />
+                        <PlayCircle className="h-10 w-10 text-white md:h-12 md:w-12" />
                       </span>
                     )}
                   </div>
-                  <p className="px-3.5 py-3 text-sm font-semibold leading-snug text-slate-800">{caption}</p>
+                  <p className="line-clamp-2 px-3 py-2.5 text-xs font-semibold leading-snug text-slate-800 md:px-3.5 md:py-3 md:text-sm">{caption}</p>
                 </button>
               </Reveal>
             );

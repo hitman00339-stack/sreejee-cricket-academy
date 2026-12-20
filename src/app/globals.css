@@ -482,14 +482,45 @@
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
-.sj-reveal-up { transform: translate3d(0, 20px, 0); }
+.sj-reveal-up { transform: translate3d(0, 12px, 0); }
 .sj-reveal-fade { transform: translate3d(0, 0, 0); }
-.sj-reveal-scale { transform: scale(0.96); }
-.sj-reveal-left { transform: translate3d(-22px, 0, 0); }
-.sj-reveal-right { transform: translate3d(22px, 0, 0); }
+.sj-reveal-scale { transform: scale(0.97); }
+.sj-reveal-left { transform: translate3d(-12px, 0, 0); }
+.sj-reveal-right { transform: translate3d(12px, 0, 0); }
 .sj-reveal-in {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .sj-reveal {
+    transition-duration: 360ms !important;
+  }
+  .sj-reveal-up { transform: translate3d(0, 10px, 0); }
+  .sj-reveal-left,
+  .sj-reveal-right { transform: translate3d(0, 10px, 0); }
+  .animate-hero-enter {
+    animation-duration: 420ms;
+  }
+  .animate-hero-media {
+    animation-duration: 440ms;
+  }
+  .animate-page-enter {
+    animation-duration: 210ms;
+  }
+  .animate-ken-burns,
+  .animate-floodlight,
+  .animate-dash-flow {
+    animation: none !important;
+  }
+  .sj-marquee-track {
+    animation-duration: 38s;
+  }
+  .field-input {
+    min-height: 44px;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
 }
 
 /* Staggered immediate hero entrance (no IO wait) */
