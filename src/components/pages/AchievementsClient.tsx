@@ -41,11 +41,7 @@ export default function AchievementsClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {tickerItems.length > 0 && (
-        <div className="hidden md:block">
-          <AchievementsMarquee items={tickerItems} />
-        </div>
-      )}
+      {tickerItems.length > 0 && <AchievementsMarquee items={tickerItems} />}
 
       <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 md:space-y-14 md:py-20 lg:px-8">
         {/* Student of the Month */}
@@ -87,7 +83,7 @@ export default function AchievementsClient({ data }: { data: PublicSiteData }) {
         )}
 
         {/* Tournaments list */}
-        <PitchLineDraw className="hidden md:block" />
+        <PitchLineDraw className="py-1 md:py-2" />
         <section>
           <h2 className="mb-4 font-heading text-[22px] font-bold leading-tight tracking-tight text-navy-900 md:mb-6 md:text-3xl">
             {t.achievements.tournamentsTitle}

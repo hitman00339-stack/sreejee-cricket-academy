@@ -85,8 +85,10 @@ export default function SiteHeader({
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-shadow duration-200 ${
-        scrolled ? 'shadow-sm' : ''
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-all duration-200 ${
+        scrolled
+          ? 'border-slate-200 bg-white/90 shadow-md'
+          : 'border-slate-200/80 bg-white/95'
       }`}
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2.5 px-4 sm:px-6 md:h-16 md:gap-3 lg:px-8">

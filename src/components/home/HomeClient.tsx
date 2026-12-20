@@ -82,16 +82,19 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const isCoarse = window.matchMedia?.('(pointer: coarse)').matches;
-    if (prefersReduced || isCoarse || window.innerWidth < 768) return;
+    if (prefersReduced) return;
 
     let rafId: number | null = null;
     const update = () => {
       rafId = null;
       const el = heroScrollRef.current;
       if (!el) return;
-      const y = Math.min(26, Math.max(0, window.scrollY * 0.08));
-      el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      const isMobile = window.innerWidth < 768;
+      const maxY = isMobile ? 14 : 26;
+      const raw = Math.max(0, window.scrollY);
+      const y = Math.min(maxY, raw * (isMobile ? 0.05 : 0.08));
+      const scale = 1 + Math.min(0.03, raw * 0.00012);
+      el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
     };
     const onScroll = () => {
       if (rafId === null) rafId = window.requestAnimationFrame(update);
@@ -229,7 +232,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
               as="h1"
               immediate
               lines={splitHeadlineLines(t.home.heroTitle)}
-              className="mt-3 font-heading text-[28px] font-extrabold leading-[1.15] tracking-tight text-navy-900 sm:text-4xl md:mt-4 md:text-5xl"
+              className="mt-3 font-heading text-[28px] font-extrabold leading-[1.15] tracking-tight text-navy-900 sm:text-[34px] md:mt-4 md:text-5xl"
             />
             <p
               className="animate-hero-enter mt-2.5 line-clamp-2 max-w-lg text-[15px] leading-relaxed text-slate-600 md:mt-4 md:line-clamp-none md:text-base"
@@ -271,11 +274,11 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
               <img
                 src="/images/hero.jpg"
                 alt="Players training in the turf nets at Sree Jee Cricket Academy"
-                className="aspect-[16/10] max-h-[240px] w-full object-cover object-center md:animate-ken-burns md:aspect-[4/3] md:max-h-none"
+                className="animate-ken-burns aspect-[4/3] max-h-[230px] w-full object-cover object-center md:max-h-none"
               />
-              {/* Floodlight glow & stitched-ball delivery arc desktop-only */}
+              {/* Subtle floodlight glow & stitched-ball delivery arc */}
               <div
-                className="pointer-events-none absolute -right-10 -top-10 hidden h-40 w-40 rounded-full bg-amber-300/20 blur-2xl md:block md:animate-floodlight"
+                className="animate-floodlight pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-amber-300/20 blur-2xl md:h-40 md:w-40"
                 aria-hidden="true"
               />
               <svg
@@ -316,10 +319,8 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* INFINITE MARQUEE HIGHLIGHTS TICKER (Desktop-only to avoid mobile noise) */}
-      <div className="hidden md:block">
-        <AchievementsMarquee items={marqueeItems} />
-      </div>
+      {/* INFINITE MARQUEE HIGHLIGHTS TICKER (Compact h-9 on mobile; pauses on touch-hold/hover) */}
+      <AchievementsMarquee items={marqueeItems} />
 
       {/* WHY CHOOSE US: Compact 2x2 on mobile; spacious 2x2 on desktop */}
       <section className="scroll-mt-20 py-10 md:scroll-mt-28 md:py-20">
@@ -354,8 +355,8 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* SVG PITCH LINE DIVIDER (Desktop-only) */}
-      <PitchLineDraw className="hidden py-2 md:block" />
+      {/* SVG PITCH LINE DIVIDER */}
+      <PitchLineDraw className="py-1 md:py-2" />
 
       {/* PROGRAMS PREVIEW: Mobile horizontal snap rail; desktop 3-col TiltCard grid */}
       <section className="scroll-mt-20 border-y border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-28 md:py-20">
@@ -379,7 +380,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
 
           <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {t.home.programCards.map((card, idx) => (
-              <Reveal key={card.title} delay={idx * 65} className="w-[78vw] max-w-[280px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none">
+              <Reveal key={card.title} delay={idx * 60} className="w-[82vw] max-w-[300px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none">
                 <TiltCard className="h-full">
                   <div className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md md:p-6">
                     <h3 className="font-heading text-base font-bold text-navy-900 md:text-lg">{card.title}</h3>
@@ -490,7 +491,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
                 );
               })}
             </div>
-            <div>
+            <div key={metricTab} className="animate-step-next">
               {metricTab === 'wheel' && <WagonWheel lang={lang} />}
               {metricTab === 'pace' && <BowlingGauge lang={lang} targetKmh={128} />}
               {metricTab === 'pitch' && <PitchHeatmap lang={lang} />}
@@ -532,8 +533,8 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </Link>
       </div>
 
-      {/* SVG PITCH LINE DIVIDER (Desktop-only) */}
-      <PitchLineDraw className="hidden py-2 md:block" />
+      {/* SVG PITCH LINE DIVIDER */}
+      <PitchLineDraw className="py-1 md:py-2" />
 
       {/* HOSTEL PREVIEW */}
       <section className="scroll-mt-20 border-y border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-28 md:py-20">

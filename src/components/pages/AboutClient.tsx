@@ -93,7 +93,7 @@ export default function AboutClient({ data }: { data: PublicSiteData }) {
 
       {data.achievements.length > 0 && (
         <>
-          <PitchLineDraw className="hidden py-2 md:block" />
+          <PitchLineDraw className="py-1 md:py-2" />
           <section className="scroll-mt-20 border-t border-slate-200/80 bg-surface-canvas py-10 md:scroll-mt-28 md:py-20">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <Reveal className="mb-6 md:mb-10">

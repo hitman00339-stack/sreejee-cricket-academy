@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Award, ChevronUp, ShieldCheck } from 'lucide-react';
+import { Award, ChevronUp, ShieldCheck, X } from 'lucide-react';
 import { useReveal } from './Reveal';
 
 /* ============================================================================
@@ -59,8 +59,6 @@ export function MatchDayParticles({ className = '' }: { className?: string }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (window.innerWidth < 768) return;
-    if (window.matchMedia?.('(pointer: coarse)').matches) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = canvas.getContext('2d');
@@ -71,14 +69,16 @@ export function MatchDayParticles({ className = '' }: { className?: string }) {
     let width = 0;
     let height = 0;
 
-    const count = 22;
+    // Lightweight atmosphere: 8 subtle motes on mobile (DPR <= 1.25), 22 on desktop (DPR <= 1.5)
+    const isMobile = window.innerWidth < 768;
+    const count = isMobile ? 8 : 22;
     const motes = Array.from({ length: count }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      r: 1.1 + (i % 3) * 0.75,
-      vx: (Math.random() - 0.5) * 0.00028,
-      vy: -0.00018 - Math.random() * 0.00025,
-      alpha: 0.14 + Math.random() * 0.24,
+      r: isMobile ? 1.0 + (i % 2) * 0.7 : 1.1 + (i % 3) * 0.75,
+      vx: (Math.random() - 0.5) * 0.00024,
+      vy: -0.00016 - Math.random() * 0.00022,
+      alpha: isMobile ? 0.14 + Math.random() * 0.14 : 0.14 + Math.random() * 0.24,
       warm: i % 3 === 0,
     }));
 
@@ -87,7 +87,7 @@ export function MatchDayParticles({ className = '' }: { className?: string }) {
       if (!parent) return;
       width = parent.clientWidth;
       height = parent.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -158,13 +158,13 @@ export function MatchDayParticles({ className = '' }: { className?: string }) {
 
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      {/* Subtle static light tint on mobile; animated flares & particles desktop-only */}
-      <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-amber-300/15 blur-3xl md:animate-floodlight md:-right-24 md:-top-24 md:h-72 md:w-72 md:bg-amber-300/20" />
+      {/* Subtle warm floodlight glow on both mobile & desktop; lightweight DPR-capped dust canvas */}
+      <div className="animate-floodlight absolute -right-20 -top-20 h-56 w-56 rounded-full bg-amber-300/18 blur-3xl md:-right-24 md:-top-24 md:h-72 md:w-72 md:bg-amber-300/20" />
       <div
-        className="hidden md:block md:animate-floodlight md:absolute md:-bottom-24 md:-left-16 md:h-64 md:w-64 md:rounded-full md:bg-cricket-green/10 md:blur-3xl"
+        className="animate-floodlight hidden md:block md:absolute md:-bottom-24 md:-left-16 md:h-64 md:w-64 md:rounded-full md:bg-cricket-green/10 md:blur-3xl"
         style={{ animationDelay: '3s' }}
       />
-      <canvas ref={canvasRef} className="hidden h-full w-full md:block" />
+      <canvas ref={canvasRef} className="h-full w-full motion-reduce:hidden" />
     </div>
   );
 }
@@ -177,7 +177,7 @@ export function PitchLineDraw({ className = '' }: { className?: string }) {
 
   return (
     <div ref={ref} className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 1000 32" className="h-7 w-full" fill="none">
+      <svg viewBox="0 0 1000 32" className="h-5 w-full md:h-7" fill="none">
         {/* Boundary baseline */}
         <path
           d="M 12 16 L 988 16"
@@ -245,12 +245,25 @@ export function TiltCard({
     setGlare((g) => ({ ...g, active: false }));
   };
 
+  const onTapGlare = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'touch' && window.innerWidth >= 768) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+    setGlare({ x: px, y: py, active: true });
+    window.setTimeout(() => setGlare((g) => ({ ...g, active: false })), 280);
+  };
+
   return (
     <div
       ref={cardRef}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className={`relative transition-transform duration-200 ease-out will-change-transform ${className}`}
+      onPointerDown={onTapGlare}
+      className={`relative transition-transform duration-200 ease-out active:scale-[0.98] will-change-transform md:active:scale-100 ${className}`}
     >
       {children}
       <div
@@ -272,12 +285,12 @@ export function AchievementsMarquee({ items }: { items: string[] }) {
   const loop = [...items, ...items];
   return (
     <div
-      className="group relative overflow-hidden border-y border-navy-800 bg-navy-900 py-2.5 text-white md:py-3.5"
+      className="group relative flex h-9 items-center overflow-hidden border-y border-navy-800 bg-navy-900 text-white md:h-auto md:py-3.5"
       aria-label="Academy highlights ticker"
     >
-      <div className="sj-marquee-track flex w-max items-center gap-6 px-4 group-hover:[animation-play-state:paused] md:gap-8">
+      <div className="sj-marquee-track flex w-max items-center gap-6 px-4 active:[animation-play-state:paused] group-hover:[animation-play-state:paused] md:gap-8">
         {loop.map((text, idx) => (
-          <span key={`${text}-${idx}`} className="inline-flex shrink-0 items-center gap-2.5 text-xs font-semibold tracking-wide text-slate-100 md:gap-3 md:text-sm">
+          <span key={`${text}-${idx}`} className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold tracking-wide text-slate-100 md:gap-3 md:text-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-cricket-orange" aria-hidden="true" />
             {text}
           </span>
@@ -574,18 +587,19 @@ export function HorizontalFacilityRail({
               ref={trackRef}
               className="flex gap-3 will-change-transform md:gap-4 lg:w-max lg:gap-6"
             >
-              {slides.map((s) => (
+              {slides.map((s, idx) => (
                 <article
                   key={s.title}
-                  className="group relative w-[78vw] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm md:max-w-[340px] lg:w-[400px] lg:max-w-none lg:bg-navy-900"
+                  className="group sj-reveal sj-reveal-scale sj-reveal-in relative w-[78vw] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition active:scale-[0.98] md:max-w-[340px] lg:w-[400px] lg:max-w-none lg:bg-navy-900 lg:active:scale-100"
+                  style={{ transitionDelay: `${Math.min(idx * 55, 220)}ms` }}
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-navy-900">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-navy-900">
                     <img
                       src={s.image}
                       alt={s.title}
                       loading="lazy"
                       decoding="async"
-                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:group-hover:scale-[1.06] ${
+                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-active:scale-[1.04] lg:group-hover:scale-[1.06] ${
                         s.position || 'object-center'
                       }`}
                     />
@@ -605,76 +619,198 @@ export function HorizontalFacilityRail({
 }
 
 /* ============================================================================
- * 10. COACH BIO DRAWER (Hover on desktop, tap toggle on mobile)
+ * 10. COACH BIO DRAWER
+ *     - Desktop (>= 768px): hover/click slide-up glass drawer inside portrait card
+ *     - Mobile (< 768px): tap opens smooth slide-up bottom sheet modal w/ backdrop blur
  * ============================================================================ */
 export function CoachBioDrawer({ lang }: { lang: 'en' | 'hi' }) {
   const [open, setOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const touchStartY = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (sheetOpen) {
+      document.body.dataset.sheetOpen = 'true';
+    } else if (document.body.dataset.sheetOpen === 'true') {
+      delete document.body.dataset.sheetOpen;
+    }
+    return () => {
+      if (document.body.dataset.sheetOpen === 'true') delete document.body.dataset.sheetOpen;
+    };
+  }, [sheetOpen]);
+
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSheetOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [sheetOpen]);
+
+  const handleTrigger = () => {
+    if (window.innerWidth < 768) {
+      setSheetOpen(true);
+    } else {
+      setOpen((v) => !v);
+    }
+  };
 
   return (
-    <div
-      className="group relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm md:mx-0"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      <img
-        src="/images/coach.jpg"
-        alt="Coach Raj Yadav (Sherra) inside Sree Jee Cricket Academy nets"
-        loading="lazy"
-        decoding="async"
-        className={`aspect-[16/10] max-h-[260px] w-full object-cover object-[50%_24%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:aspect-[4/5] md:max-h-none md:object-[50%_28%] ${
-          open ? 'scale-[1.04]' : 'scale-100'
-        }`}
-      />
-
-      {/* Tap trigger pill (bottom-right) */}
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="absolute bottom-3 right-3 z-20 inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-xs font-extrabold text-navy-900 shadow-md backdrop-blur transition active:scale-[0.96]"
+    <>
+      <div
+        className="group relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm md:mx-0"
+        onMouseEnter={() => {
+          if (window.innerWidth >= 768) setOpen(true);
+        }}
+        onMouseLeave={() => {
+          if (window.innerWidth >= 768) setOpen(false);
+        }}
       >
-        <ChevronUp
-          className={`h-4 w-4 text-cricket-orange transition-transform duration-300 ${
-            open ? 'rotate-180' : 'rotate-0'
+        <img
+          src="/images/coach.jpg"
+          alt="Coach Raj Yadav (Sherra) inside Sree Jee Cricket Academy nets"
+          loading="lazy"
+          decoding="async"
+          onClick={handleTrigger}
+          className={`aspect-[4/3] max-h-[250px] w-full cursor-pointer object-cover object-[50%_24%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[1.02] md:aspect-[4/5] md:max-h-none md:object-[50%_28%] ${
+            open ? 'md:scale-[1.04]' : 'scale-100'
           }`}
         />
-        {open
-          ? lang === 'hi' ? 'बंद करें' : 'Close Bio'
-          : lang === 'hi' ? 'कोच प्रोफाइल' : 'Coach Bio'}
-      </button>
 
-      {/* Smooth Slide-Up Bio Drawer */}
-      <div
-        className={`absolute inset-x-0 bottom-0 z-10 rounded-t-2xl border-t border-white/15 bg-navy-950/95 p-3.5 pb-12 text-white backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:p-5 md:pb-16 ${
-          open ? 'translate-y-0' : 'translate-y-[102%]'
-        }`}
-      >
-        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cricket-orange md:gap-2 md:text-xs">
-          <Award className="h-3.5 w-3.5" />
-          {lang === 'hi' ? 'लेवल 1 प्रमाणित • 5+ वर्ष' : 'Level 1 Certified • 5+ Years'}
-        </div>
-        <h3 className="mt-1 font-heading text-base font-extrabold text-white md:mt-1.5 md:text-lg">
-          Raj Yadav (Sherra)
-        </h3>
-        <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-300 md:mt-1.5 md:line-clamp-none md:text-sm">
-          {lang === 'hi'
-            ? 'केवल सर्टिफिकेट नहीं — हर बच्चे की तकनीक, फिटनेस और शांत मैच सोच पर रोज़ व्यक्तिगत मार्गदर्शन।'
-            : 'Coaching beyond certification: hands-on ground mentoring focused on clean basics, fitness, and calm match temperament.'}
-        </p>
-        <div className="mt-2.5 grid grid-cols-2 gap-2 text-center md:mt-4 md:gap-2.5">
-          <div className="rounded-xl bg-white/10 p-1.5 md:p-2.5">
-            <div className="font-heading text-base font-extrabold tabular-nums text-white md:text-lg">35+</div>
-            <div className="text-[10px] text-slate-300 md:text-[11px]">{lang === 'hi' ? 'सक्रिय खिलाड़ी' : 'Active Players'}</div>
+        {/* Tap trigger pill (bottom-right) */}
+        <button
+          type="button"
+          onClick={handleTrigger}
+          aria-expanded={open || sheetOpen}
+          className="absolute bottom-3 right-3 z-20 inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-xs font-extrabold text-navy-900 shadow-md backdrop-blur transition active:scale-[0.95]"
+        >
+          <ChevronUp
+            className={`h-4 w-4 text-cricket-orange transition-transform duration-300 ${
+              open ? 'md:rotate-180' : 'rotate-0'
+            }`}
+          />
+          {open
+            ? lang === 'hi' ? 'बंद करें' : 'Close Bio'
+            : lang === 'hi' ? 'कोच प्रोफाइल' : 'Coach Bio'}
+        </button>
+
+        {/* Desktop Inline Slide-Up Bio Drawer */}
+        <div
+          className={`absolute inset-x-0 bottom-0 z-10 hidden rounded-t-2xl border-t border-white/15 bg-navy-950/95 p-5 pb-16 text-white backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:block ${
+            open ? 'translate-y-0' : 'translate-y-[102%]'
+          }`}
+        >
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cricket-orange">
+            <Award className="h-3.5 w-3.5" />
+            {lang === 'hi' ? 'लेवल 1 प्रमाणित • 5+ वर्ष' : 'Level 1 Certified • 5+ Years'}
           </div>
-          <div className="rounded-xl bg-white/10 p-1.5 md:p-2.5">
-            <div className="flex items-center justify-center gap-1 font-heading text-base font-extrabold text-cricket-green md:text-lg">
-              <ShieldCheck className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              <span>25</span>
+          <h3 className="mt-1.5 font-heading text-lg font-extrabold text-white">
+            Raj Yadav (Sherra)
+          </h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+            {lang === 'hi'
+              ? 'केवल सर्टिफिकेट नहीं — हर बच्चे की तकनीक, फिटनेस और शांत मैच सोच पर रोज़ व्यक्तिगत मार्गदर्शन।'
+              : 'Coaching beyond certification: hands-on ground mentoring focused on clean basics, fitness, and calm match temperament.'}
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-2.5 text-center">
+            <div className="rounded-xl bg-white/10 p-2.5">
+              <div className="font-heading text-lg font-extrabold tabular-nums text-white">35+</div>
+              <div className="text-[11px] text-slate-300">{lang === 'hi' ? 'सक्रिय खिलाड़ी' : 'Active Players'}</div>
             </div>
-            <div className="text-[10px] text-slate-300 md:text-[11px]">{lang === 'hi' ? 'हॉस्टल बेड' : 'Hostel Beds'}</div>
+            <div className="rounded-xl bg-white/10 p-2.5">
+              <div className="flex items-center justify-center gap-1 font-heading text-lg font-extrabold text-cricket-green">
+                <ShieldCheck className="h-4 w-4" />
+                <span>25</span>
+              </div>
+              <div className="text-[11px] text-slate-300">{lang === 'hi' ? 'हॉस्टल बेड' : 'Hostel Beds'}</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Mobile Bottom Sheet Drawer (swipe down / tap outside to close) */}
+      {sheetOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-navy-950/65 backdrop-blur-sm md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Coach Raj Yadav Profile"
+          onClick={() => setSheetOpen(false)}
+        >
+          <div
+            className="safe-bottom animate-sheet-up w-full rounded-t-3xl border-t border-white/15 bg-navy-950 px-5 pb-6 pt-3 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => {
+              touchStartY.current = e.touches[0]?.clientY ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const endY = e.changedTouches[0]?.clientY;
+              if (touchStartY.current !== null && endY !== undefined && endY - touchStartY.current > 65) {
+                setSheetOpen(false);
+              }
+              touchStartY.current = null;
+            }}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <span className="h-1 w-9" aria-hidden="true" />
+              <span className="h-1 w-10 rounded-full bg-white/30" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => setSheetOpen(false)}
+                aria-label="Close Coach Bio"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white active:scale-[0.94]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/coach.jpg"
+                alt="Coach Raj Yadav"
+                className="h-16 w-16 shrink-0 rounded-2xl border border-white/15 object-cover object-[50%_24%]"
+              />
+              <div>
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cricket-orange">
+                  <Award className="h-3.5 w-3.5" />
+                  {lang === 'hi' ? 'लेवल 1 प्रमाणित • 5+ वर्ष' : 'Level 1 Certified • 5+ Years'}
+                </div>
+                <h3 className="mt-0.5 font-heading text-xl font-extrabold text-white">
+                  Raj Yadav (Sherra)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  {lang === 'hi' ? 'मुख्य कोच • संस्थापक' : 'Head Coach & Founder'}
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">
+              {lang === 'hi'
+                ? 'सिर्फ सर्टिफिकेशन नहीं — उससे आगे जाकर हर खिलाड़ी की बैटिंग/बॉलिंग तकनीक, फिटनेस, अनुशासन और शांत मैच सोच पर रोज़ व्यक्तिगत मार्गदर्शन।'
+                : 'Coaching goes beyond certification: hands-on daily ground mentoring focused on clean basics, match fitness, discipline, and calm pressure temperament.'}
+            </p>
+
+            <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
+              <div className="rounded-2xl bg-white/10 p-3">
+                <div className="font-heading text-lg font-extrabold tabular-nums text-white">5+</div>
+                <div className="text-[11px] text-slate-300">{lang === 'hi' ? 'वर्ष अनुभव' : 'Years'}</div>
+              </div>
+              <div className="rounded-2xl bg-white/10 p-3">
+                <div className="font-heading text-lg font-extrabold tabular-nums text-white">35+</div>
+                <div className="text-[11px] text-slate-300">{lang === 'hi' ? 'खिलाड़ी' : 'Players'}</div>
+              </div>
+              <div className="rounded-2xl bg-white/10 p-3">
+                <div className="flex items-center justify-center gap-1 font-heading text-lg font-extrabold text-cricket-green">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>25</span>
+                </div>
+                <div className="text-[11px] text-slate-300">{lang === 'hi' ? 'हॉस्टल बेड' : 'Hostel'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

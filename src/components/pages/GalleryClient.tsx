@@ -100,9 +100,9 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
                   setFilter(cat);
                   setActiveIndex(null);
                 }}
-                className={`min-h-[38px] shrink-0 rounded-full px-4 text-xs font-semibold transition-all duration-200 active:scale-[0.96] md:min-h-[42px] md:px-5 md:text-sm ${
+                className={`min-h-[38px] shrink-0 rounded-full px-4 text-xs font-semibold transition-all duration-200 active:scale-[0.94] md:min-h-[42px] md:px-5 md:text-sm ${
                   active
-                    ? 'bg-navy-900 text-white shadow-sm md:scale-[1.02]'
+                    ? 'scale-[1.02] bg-navy-900 text-white shadow-sm'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >

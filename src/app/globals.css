@@ -494,30 +494,37 @@
 
 @media (max-width: 767px) {
   .sj-reveal {
-    transition-duration: 360ms !important;
+    transition-duration: 380ms !important;
   }
-  .sj-reveal-up { transform: translate3d(0, 10px, 0); }
+  .sj-reveal-up { transform: translate3d(0, 14px, 0); }
   .sj-reveal-left,
-  .sj-reveal-right { transform: translate3d(0, 10px, 0); }
+  .sj-reveal-right { transform: translate3d(0, 14px, 0); }
   .animate-hero-enter {
-    animation-duration: 420ms;
-  }
-  .animate-hero-media {
     animation-duration: 440ms;
   }
-  .animate-page-enter {
-    animation-duration: 210ms;
+  .animate-hero-media {
+    animation-duration: 460ms;
   }
-  .animate-ken-burns,
-  .animate-floodlight,
-  .animate-dash-flow {
-    animation: none !important;
+  .sj-mask-enter {
+    animation-duration: 460ms;
+  }
+  .animate-page-enter {
+    animation-duration: 240ms;
+  }
+  .sj-bat-wipe-navy {
+    animation-duration: 260ms;
+  }
+  .sj-bat-wipe-orange {
+    animation-duration: 240ms;
   }
   .sj-marquee-track {
-    animation-duration: 38s;
+    animation-duration: 24s;
+  }
+  .animate-ken-burns {
+    animation-duration: 18s;
   }
   .field-input {
-    min-height: 44px;
+    min-height: 48px;
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
   }
@@ -681,7 +688,8 @@
   pointer-events: none;
 }
 .btn-seam:hover::before,
-.btn-seam:focus-visible::before {
+.btn-seam:focus-visible::before,
+.btn-seam:active::before {
   opacity: 1;
   transform: scale(1);
 }
@@ -694,7 +702,7 @@
   transform: translate3d(0, -3px, 0) rotate(-1.5deg);
 }
 .bail-pop:active {
-  transform: translate3d(0, 0, 0) scale(0.97);
+  transform: translate3d(0, -3px, 0) scale(0.95);
 }
 
 /* Clean hover sheen for primary CTA buttons */

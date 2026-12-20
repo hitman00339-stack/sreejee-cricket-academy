@@ -7,12 +7,12 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth < 768;
-    // Keep mobile route transitions lightweight (simple fade/slide via .animate-page-enter)
-    if (prefersReduced || isMobile) return;
+    if (prefersReduced) return;
 
+    const isMobile = window.innerWidth < 768;
     setShowWipe(true);
-    const timer = window.setTimeout(() => setShowWipe(false), 460);
+    // Unmount fixed overlay completely after animation (260ms mobile / 420ms desktop)
+    const timer = window.setTimeout(() => setShowWipe(false), isMobile ? 310 : 470);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -20,7 +20,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
     <>
       {showWipe && (
         <div
-          className="sj-bat-wipe pointer-events-none fixed inset-0 z-[60] hidden overflow-hidden md:block"
+          className="sj-bat-wipe pointer-events-none fixed inset-0 z-[60] overflow-hidden opacity-85 md:opacity-100"
           aria-hidden="true"
         >
           <div className="sj-bat-wipe-panel sj-bat-wipe-navy absolute -inset-x-[20%] inset-y-0" />
