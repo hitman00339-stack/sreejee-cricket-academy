@@ -1,6 +1,5 @@
 'use client';
 
-import { Shield } from 'lucide-react';
 import { CricketBallIcon } from './CricketAnimations';
 
 interface CricketLoaderProps {
@@ -110,9 +109,13 @@ export default function CricketLoader({ size = 'page', label }: CricketLoaderPro
 
         {/* Academy crest & bilingual loading copy */}
         <div className="mt-5 flex flex-col items-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 shadow-sm ring-2 ring-cricket-orange/30">
-            <Shield className="h-5 w-5 text-cricket-orange" />
-          </div>
+          <img
+            src="/images/sjca-logo.svg"
+            alt="Sree Jee Cricket Academy Logo"
+            width={44}
+            height={44}
+            className="h-11 w-11 object-contain"
+          />
           <p className="mt-3 font-heading text-sm font-extrabold tracking-tight text-navy-900">
             {label || 'Loading • लोड हो रहा है'}
           </p>

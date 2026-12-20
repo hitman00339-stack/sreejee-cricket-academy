@@ -18,7 +18,7 @@ export default function LegalClient({
 
   return (
     <div className="bg-white pb-16">
-      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
             {isPrivacy

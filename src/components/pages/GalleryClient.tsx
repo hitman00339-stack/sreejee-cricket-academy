@@ -68,7 +68,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
 
   return (
     <div className="bg-white pb-16">
-      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
             {t.gallery.title}
@@ -119,7 +119,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
                     loading="lazy"
                     decoding="async"
                     className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${
-                      item.url.includes('coach.jpg') ? 'object-[50%_24%]' : 'object-center'
+                      item.url.includes('coach.jpg') ? 'object-[50%_28%]' : 'object-center'
                     }`}
                   />
                   {item.type === 'video' && (
@@ -128,7 +128,7 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
                     </span>
                   )}
                 </div>
-                <p className="truncate px-3 py-2.5 text-sm font-medium text-slate-700">{caption}</p>
+                <p className="px-3.5 py-3 text-sm font-semibold leading-snug text-slate-800">{caption}</p>
               </button>
             );
           })}

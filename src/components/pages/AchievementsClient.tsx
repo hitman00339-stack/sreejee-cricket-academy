@@ -10,7 +10,7 @@ export default function AchievementsClient({ data }: { data: PublicSiteData }) {
 
   return (
     <div className="bg-white pb-16">
-      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
             {t.achievements.title}
@@ -25,7 +25,7 @@ export default function AchievementsClient({ data }: { data: PublicSiteData }) {
           <section className="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 p-5 text-white shadow-sm sm:p-8 md:grid-cols-12">
             <div className="overflow-hidden rounded-xl bg-navy-950 md:col-span-4">
               <img
-                src={som.photo_url || '/images/match.svg'}
+                src={som.photo_url || '/images/fast-bowl.jpg'}
                 alt={som.display_name}
                 decoding="async"
                 className="aspect-[4/3] w-full object-cover"

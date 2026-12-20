@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { Shield } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { AcademySettings } from '@/lib/types';
 
@@ -15,13 +14,20 @@ export default function SiteFooter({ settings }: { settings: AcademySettings }) 
     <footer className="border-t border-navy-800 bg-navy-950 pb-28 pt-14 text-slate-300 lg:pb-12">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
-              <Shield className="h-4 w-4 text-cricket-orange" />
+          <div className="flex items-center gap-3.5">
+            <img
+              src="/images/sjca-logo.svg"
+              alt="Sree Jee Cricket Academy Logo"
+              width={64}
+              height={64}
+              className="h-16 w-16 shrink-0 object-contain"
+            />
+            <div>
+              <span className="block font-heading text-base font-extrabold text-white">{name}</span>
+              <span className="block text-xs font-medium text-slate-400">{t.brand.taglineShort}</span>
             </div>
-            <span className="font-heading text-base font-extrabold text-white">{name}</span>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+          <p className="mt-4 text-sm leading-relaxed text-slate-400">
             {t.brand.coach}
           </p>
           <p className="mt-1 text-sm text-slate-400">{t.footer.hostelLine}</p>

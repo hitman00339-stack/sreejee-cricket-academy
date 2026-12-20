@@ -8,6 +8,51 @@ import type { PublicSiteData } from '@/lib/data';
 
 const WHY_ICONS = [Award, Users, Bed, Trophy];
 
+function HostelFacilityCard({ lang }: { lang: 'en' | 'hi' }) {
+  return (
+    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-2xl border border-navy-800 bg-gradient-to-br from-navy-900 via-[#0E2E56] to-navy-950 p-6 text-white shadow-sm sm:p-8">
+      {/* Subtle architectural line-art */}
+      <svg
+        viewBox="0 0 400 220"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="28" y="34" width="344" height="152" rx="14" stroke="#FFFFFF" strokeWidth="2" />
+        <line x1="200" y1="34" x2="200" y2="186" stroke="#FFFFFF" strokeWidth="1.5" />
+        <rect x="52" y="58" width="124" height="44" rx="6" stroke="#F97316" strokeWidth="2" />
+        <rect x="52" y="118" width="124" height="44" rx="6" stroke="#FFFFFF" strokeWidth="1.5" />
+        <rect x="224" y="58" width="124" height="44" rx="6" stroke="#FFFFFF" strokeWidth="1.5" />
+        <rect x="224" y="118" width="124" height="44" rx="6" stroke="#F97316" strokeWidth="2" />
+      </svg>
+
+      <div className="relative flex items-center gap-3">
+        <img
+          src="/images/sjca-logo.svg"
+          alt="Sree Jee Cricket Academy"
+          width={40}
+          height={40}
+          className="h-10 w-10 object-contain"
+        />
+        <span className="text-sm font-bold text-slate-200">
+          {lang === 'hi' ? 'श्री जी आवासीय हॉस्टल' : 'Sree Jee Residential Hostel'}
+        </span>
+      </div>
+
+      <div className="relative">
+        <div className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+          {lang === 'hi' ? '~25 बेड • ₹7,000/माह' : '~25 Beds • ₹7,000/month'}
+        </div>
+        <p className="mt-1.5 max-w-md text-sm text-slate-300">
+          {lang === 'hi'
+            ? 'स्वच्छ कमरे, दैनिक भोजन, पढ़ाई का समय और सुबह-शाम की क्रिकेट ट्रेनिंग।'
+            : 'Clean rooms, daily meals, fixed study hours, and double training sessions.'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function HomeClient({ data }: { data: PublicSiteData }) {
   const { lang, t } = useLanguage();
   const { settings, gallery, testimonials } = data;
@@ -20,8 +65,8 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
 
   return (
     <div className="bg-white">
-      {/* HERO: Clean 2-column layout */}
-      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      {/* HERO: Clean 2-column layout with crisp turf net photo */}
+      <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <div>
             <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-cricket-green-dark">
@@ -54,9 +99,9 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
 
           <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm">
             <img
-              src="/images/coach.jpg"
-              alt='Coach Raj Yadav ("Sherra") inside Sree Jee Cricket Academy nets'
-              className="aspect-[4/3] w-full object-cover object-[50%_24%] md:aspect-[5/4]"
+              src="/images/hero.jpg"
+              alt="Players training in the turf nets at Sree Jee Cricket Academy"
+              className="aspect-[4/3] w-full object-cover object-center"
             />
           </div>
         </div>
@@ -77,7 +122,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
       </section>
 
       {/* WHY CHOOSE US: 4 clean cards (2x2 desktop, 1-col mobile) */}
-      <section className="py-14 md:py-20">
+      <section className="scroll-mt-24 py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl">
             <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
@@ -109,7 +154,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
       </section>
 
       {/* PROGRAMS PREVIEW: 3 clean short cards */}
-      <section className="border-y border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      <section className="scroll-mt-24 border-y border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -133,7 +178,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
                 className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6"
               >
                 <h3 className="font-heading text-lg font-bold text-navy-900">{card.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.desc}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{card.desc}</p>
                 <div className="mt-4 space-y-1 text-sm text-slate-500">
                   <div>{card.meta}</div>
                   <div className="font-bold tabular-nums text-navy-900">{card.fee}</div>
@@ -150,18 +195,55 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* HOSTEL PREVIEW: 2-column split */}
-      <section className="py-14 md:py-20">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm">
-            <img
-              src="/images/hostel.svg"
-              alt="Sree Jee Cricket Academy student hostel"
-              loading="lazy"
-              decoding="async"
-              className="aspect-[16/10] w-full object-cover"
-            />
+      {/* COACH RAJ YADAV: Balanced 4:5 portrait crop */}
+      <section className="scroll-mt-24 py-14 md:scroll-mt-28 md:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-12 md:gap-12 lg:px-8">
+          <div className="md:col-span-5">
+            <div className="mx-auto max-w-sm overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm md:mx-0">
+              <img
+                src="/images/coach.jpg"
+                alt="Coach Raj Yadav (Sherra) at Sree Jee Cricket Academy"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover object-[50%_28%]"
+              />
+            </div>
           </div>
+
+          <div className="md:col-span-7">
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
+              {t.home.coachTitle}
+            </h2>
+            <p className="mt-1.5 text-sm font-semibold text-cricket-orange-dark">
+              {lang === 'hi'
+                ? 'मुख्य कोच • लेवल 1 प्रमाणित • 5+ वर्षों का अनुभव'
+                : 'Head Coach • Level 1 Certified • 5+ Years Experience'}
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+              {t.home.coachCopy}
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/about"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-navy-900 px-6 text-sm font-bold text-white transition hover:bg-navy-800"
+              >
+                {t.common.learnMore}
+              </Link>
+              <Link
+                href="/trial"
+                className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-navy-900 hover:bg-slate-50"
+              >
+                {t.common.bookFreeTrial}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HOSTEL PREVIEW: Dignified architectural panel + 3 bullets */}
+      <section className="scroll-mt-24 border-y border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
+          <HostelFacilityCard lang={lang} />
 
           <div>
             <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
@@ -188,15 +270,18 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* GALLERY PREVIEW: 2-col mobile, 3-col desktop, caption below */}
-      <section className="border-y border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      {/* GALLERY PREVIEW: Exact 6 balanced real photos (3x2 desktop, 2x3 mobile) */}
+      <section
+        id="gallery"
+        className="scroll-mt-24 py-14 pt-16 md:scroll-mt-28 md:py-20 md:pt-20"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
                 {t.home.galleryTitle}
               </h2>
-              <p className="mt-2 text-base text-slate-600">{t.home.gallerySub}</p>
+              <p className="mt-2 text-base leading-relaxed text-slate-600">{t.home.gallerySub}</p>
             </div>
             <Link
               href="/gallery"
@@ -222,11 +307,11 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
                       loading="lazy"
                       decoding="async"
                       className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${
-                        item.url.includes('coach.jpg') ? 'object-[50%_24%]' : 'object-center'
+                        item.url.includes('coach.jpg') ? 'object-[50%_28%]' : 'object-center'
                       }`}
                     />
                   </div>
-                  <p className="truncate px-3 py-2.5 text-sm font-medium text-slate-700">
+                  <p className="px-3.5 py-3 text-sm font-semibold leading-snug text-slate-800">
                     {caption}
                   </p>
                 </Link>
@@ -237,7 +322,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
       </section>
 
       {/* TESTIMONIALS: 2 clean quote cards */}
-      <section className="py-14 md:py-20">
+      <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
             {t.home.testimonialsTitle}
@@ -265,7 +350,7 @@ export default function HomeClient({ data }: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* FINAL CTA: Simple deep blue band */}
+      {/* FINAL CTA */}
       <section className="bg-navy-900 py-14 text-white md:py-20">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>

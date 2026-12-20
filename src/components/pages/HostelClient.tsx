@@ -8,11 +8,11 @@ import type { PublicSiteData } from '@/lib/data';
 const FAC_ICONS = [Bed, Utensils, Clock, ShieldCheck];
 
 export default function HostelClient({}: { data: PublicSiteData }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <div className="bg-white">
-      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <div>
             <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-cricket-green-dark">
@@ -32,13 +32,42 @@ export default function HostelClient({}: { data: PublicSiteData }) {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm">
-            <img
-              src="/images/hostel.svg"
-              alt="Sree Jee Cricket Academy hostel"
-              decoding="async"
-              className="aspect-[16/10] w-full object-cover"
-            />
+          <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-2xl border border-navy-800 bg-gradient-to-br from-navy-900 via-[#0E2E56] to-navy-950 p-6 text-white shadow-sm sm:p-8">
+            <svg
+              viewBox="0 0 400 220"
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="28" y="34" width="344" height="152" rx="14" stroke="#FFFFFF" strokeWidth="2" />
+              <line x1="200" y1="34" x2="200" y2="186" stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="52" y="58" width="124" height="44" rx="6" stroke="#F97316" strokeWidth="2" />
+              <rect x="52" y="118" width="124" height="44" rx="6" stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="224" y="58" width="124" height="44" rx="6" stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="224" y="118" width="124" height="44" rx="6" stroke="#F97316" strokeWidth="2" />
+            </svg>
+            <div className="relative flex items-center gap-3">
+              <img
+                src="/images/sjca-logo.svg"
+                alt="Sree Jee Cricket Academy"
+                width={40}
+                height={40}
+                className="h-10 w-10 object-contain"
+              />
+              <span className="text-sm font-bold text-slate-200">
+                {lang === 'hi' ? 'श्री जी आवासीय हॉस्टल' : 'Sree Jee Residential Hostel'}
+              </span>
+            </div>
+            <div className="relative">
+              <div className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+                {lang === 'hi' ? '~25 बेड • सुरक्षा व निगरानी' : '~25 Beds • Safe & Supervised'}
+              </div>
+              <p className="mt-1.5 text-sm text-slate-300">
+                {lang === 'hi'
+                  ? 'आवास, ताज़ा भोजन, पढ़ाई का समय और सुबह-शाम की कोचिंग।'
+                  : 'Accommodation, daily meals, study hours, and double training sessions.'}
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -55,12 +55,16 @@ export default function AdminLoginPage() {
 
         <div className="rounded-3xl border border-white/10 bg-white p-7 shadow-2xl sm:p-9">
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-lg font-extrabold text-cricket-orange">
-              SJ
-            </span>
+            <img
+              src="/images/sjca-logo.svg"
+              alt="Sree Jee Cricket Academy Logo"
+              width={48}
+              height={48}
+              className="h-12 w-12 shrink-0 object-contain"
+            />
             <div>
               <h1 className="text-xl font-extrabold text-navy-900">Coach Admin Login</h1>
-              <p className="text-xs font-medium text-slate-500">Sree Jee Cricket Academy (Isolated Auth)</p>
+              <p className="text-xs font-medium text-slate-500">Sree Jee Cricket Academy</p>
             </div>
           </div>
 

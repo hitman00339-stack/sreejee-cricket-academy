@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Menu, Shield, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 export default function SiteHeader({
@@ -91,12 +91,21 @@ export default function SiteHeader({
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white">
-            <Shield className="h-4 w-4 text-cricket-orange" />
+          <img
+            src="/images/sjca-logo.svg"
+            alt="Sree Jee Cricket Academy crest"
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 object-contain"
+          />
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate font-heading text-sm font-extrabold text-navy-900 sm:text-[15px]">
+              {brandDisplay}
+            </span>
+            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
+              {t.brand.taglineShort}
+            </span>
           </div>
-          <span className="truncate font-heading text-sm font-extrabold text-navy-900 sm:text-base">
-            {brandDisplay}
-          </span>
         </Link>
 
         {/* Desktop Nav */}

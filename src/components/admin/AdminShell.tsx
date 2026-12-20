@@ -63,12 +63,16 @@ export default function AdminShell({
     <div className="flex h-full flex-col bg-navy-950 text-white">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
         <Link href="/admin" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cricket-orange text-sm font-extrabold text-white">
-            SJ
-          </span>
+          <img
+            src="/images/sjca-logo.svg"
+            alt="Sree Jee Cricket Academy Logo"
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 object-contain"
+          />
           <div>
             <div className="font-heading text-sm font-extrabold leading-tight">Sree Jee Admin</div>
-            <div className="text-[11px] font-semibold text-slate-400">Coach Raj Yadav (“Sherra”)</div>
+            <div className="text-[11px] font-semibold text-slate-400">Coach Raj Yadav (Sherra)</div>
           </div>
         </Link>
         <button
