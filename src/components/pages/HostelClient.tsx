@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Bed, Check, Clock, ShieldCheck, Utensils } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
+import { MaskedHeadline, PitchLineDraw } from '@/components/motion/CricketMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { PublicSiteData } from '@/lib/data';
 
@@ -19,12 +20,12 @@ export default function HostelClient({}: { data: PublicSiteData }) {
             <span className="animate-hero-enter inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-cricket-green-dark">
               ₹7,000/month
             </span>
-            <h1
-              className="animate-hero-enter mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
-              style={{ animationDelay: '70ms' }}
-            >
-              {t.hostel.title}
-            </h1>
+            <MaskedHeadline
+              as="h1"
+              immediate
+              lines={[t.hostel.title]}
+              className="mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+            />
             <p
               className="animate-hero-enter mt-3 text-base leading-relaxed text-slate-600"
               style={{ animationDelay: '140ms' }}
@@ -34,7 +35,7 @@ export default function HostelClient({}: { data: PublicSiteData }) {
             <div className="animate-hero-enter mt-7" style={{ animationDelay: '210ms' }}>
               <Link
                 href="/admission?program=hostel"
-                className="btn-sheen inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
+                className="btn-seam inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
               >
                 {t.common.enquireHostel}
               </Link>
@@ -107,6 +108,8 @@ export default function HostelClient({}: { data: PublicSiteData }) {
         </div>
       </section>
 
+      <PitchLineDraw className="py-2" />
+
       <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-12 lg:px-8">
           <div className="md:col-span-7">
@@ -146,7 +149,7 @@ export default function HostelClient({}: { data: PublicSiteData }) {
             <div className="mt-6">
               <Link
                 href="/admission?program=hostel"
-                className="btn-sheen inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
+                className="btn-seam inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
               >
                 {t.common.enquireHostel}
               </Link>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Reveal } from '@/components/motion/Reveal';
+import { MaskedHeadline, PitchLineDraw, TiltCard } from '@/components/motion/CricketMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { PublicSiteData } from '@/lib/data';
 
@@ -12,9 +13,12 @@ export default function ProgramsClient({ data }: { data: PublicSiteData }) {
     <div className="bg-white">
       <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h1 className="animate-hero-enter font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
-            {t.programs.title}
-          </h1>
+          <MaskedHeadline
+            as="h1"
+            immediate
+            lines={[t.programs.title]}
+            className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+          />
           <p
             className="animate-hero-enter mt-3 max-w-2xl text-base leading-relaxed text-slate-600"
             style={{ animationDelay: '80ms' }}
@@ -33,26 +37,30 @@ export default function ProgramsClient({ data }: { data: PublicSiteData }) {
           </Reveal>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
             {data.batches.map((b, idx) => (
-              <Reveal key={b.id} delay={idx * 75}>
-                <div className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md active:scale-[0.98] sm:p-6">
-                  <h3 className="font-heading text-lg font-bold text-navy-900">
-                    {lang === 'hi' ? b.name_hi || b.name : b.name}
-                  </h3>
-                  <div className="mt-2 space-y-1 text-sm text-slate-500">
-                    <div className="tabular-nums">
-                      {b.start_time.slice(0, 5)} – {b.end_time.slice(0, 5)} •{' '}
-                      {lang === 'hi' ? b.days_hi || b.days : b.days}
-                    </div>
-                    <div>
-                      {b.level} • {b.capacity} {t.programs.tableCols.capacity.toLowerCase()}
+              <Reveal key={b.id} delay={idx * 75} className="h-full">
+                <TiltCard className="h-full">
+                  <div className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-6">
+                    <h3 className="font-heading text-lg font-bold text-navy-900">
+                      {lang === 'hi' ? b.name_hi || b.name : b.name}
+                    </h3>
+                    <div className="mt-2 space-y-1 text-sm text-slate-500">
+                      <div className="tabular-nums">
+                        {b.start_time.slice(0, 5)} – {b.end_time.slice(0, 5)} •{' '}
+                        {lang === 'hi' ? b.days_hi || b.days : b.days}
+                      </div>
+                      <div>
+                        {b.level} • {b.capacity} {t.programs.tableCols.capacity.toLowerCase()}
+                      </div>
                     </div>
                   </div>
-                </div>
+                </TiltCard>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
+
+      <PitchLineDraw className="py-2" />
 
       <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -126,7 +134,7 @@ export default function ProgramsClient({ data }: { data: PublicSiteData }) {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/admission"
-                className="btn-sheen inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
+                className="btn-seam inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
               >
                 {t.common.joinAcademy}
               </Link>

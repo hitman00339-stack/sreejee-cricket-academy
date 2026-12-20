@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, PlayCircle, X } from 'lucide-react';
 import { Reveal, SmoothImage } from '@/components/motion/Reveal';
+import { MaskedHeadline } from '@/components/motion/CricketMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { GalleryItem } from '@/lib/types';
 
@@ -71,9 +72,12 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
     <div className="bg-white pb-16">
       <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h1 className="animate-hero-enter font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
-            {t.gallery.title}
-          </h1>
+          <MaskedHeadline
+            as="h1"
+            immediate
+            lines={[t.gallery.title]}
+            className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+          />
           <p
             className="animate-hero-enter mt-3 max-w-2xl text-base leading-relaxed text-slate-600"
             style={{ animationDelay: '80ms' }}
@@ -122,10 +126,18 @@ export default function GalleryClient({ items }: { items: GalleryItem[] }) {
                     <SmoothImage
                       src={item.thumbnail_url || item.url}
                       alt={caption}
-                      className={`h-full w-full object-cover group-hover:scale-[1.04] ${
+                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] ${
                         item.url.includes('coach.jpg') ? 'object-[50%_28%]' : 'object-center'
                       }`}
                     />
+                    <div
+                      className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent px-3 pb-2.5 pt-8 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0"
+                      aria-hidden="true"
+                    >
+                      <span className="text-xs font-bold tracking-wide text-amber-200">
+                        {lang === 'hi' ? 'बड़ा देखें' : 'Tap to view'}
+                      </span>
+                    </div>
                     {item.type === 'video' && (
                       <span className="absolute inset-0 flex items-center justify-center bg-navy-950/35">
                         <PlayCircle className="h-12 w-12 text-white" />

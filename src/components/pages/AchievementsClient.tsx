@@ -2,20 +2,36 @@
 
 import Link from 'next/link';
 import { Reveal, SmoothImage } from '@/components/motion/Reveal';
+import { AchievementsMarquee, MaskedHeadline, PitchLineDraw } from '@/components/motion/CricketMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { PublicSiteData } from '@/lib/data';
 
 export default function AchievementsClient({ data }: { data: PublicSiteData }) {
   const { lang, t } = useLanguage();
   const som = data.studentOfMonth;
+  const tickerItems =
+    lang === 'hi'
+      ? [
+          ...(som?.active ? [`माह का श्रेष्ठ खिलाड़ी: ${som.display_name}`] : []),
+          ...data.tournaments.map((tr) => `${tr.title_hi || tr.title} — ${tr.result_summary_hi || tr.result_summary}`),
+          'हर सप्ताहांत अभ्यास मैच व अनुशासन मूल्यांकन',
+        ]
+      : [
+          ...(som?.active ? [`Student of the Month: ${som.display_name}`] : []),
+          ...data.tournaments.map((tr) => `${tr.title} — ${tr.result_summary}`),
+          'Weekend Practice Matches & Performance Tracking',
+        ];
 
   return (
     <div className="bg-white pb-16">
       <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h1 className="animate-hero-enter font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
-            {t.achievements.title}
-          </h1>
+          <MaskedHeadline
+            as="h1"
+            immediate
+            lines={[t.achievements.title]}
+            className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+          />
           <p
             className="animate-hero-enter mt-3 max-w-2xl text-base leading-relaxed text-slate-600"
             style={{ animationDelay: '80ms' }}
@@ -24,6 +40,8 @@ export default function AchievementsClient({ data }: { data: PublicSiteData }) {
           </p>
         </div>
       </section>
+
+      {tickerItems.length > 0 && <AchievementsMarquee items={tickerItems} />}
 
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         {/* Student of the Month */}
@@ -65,6 +83,7 @@ export default function AchievementsClient({ data }: { data: PublicSiteData }) {
         )}
 
         {/* Tournaments list */}
+        <PitchLineDraw />
         <section>
           <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
             {t.achievements.tournamentsTitle}

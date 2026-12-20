@@ -37,23 +37,23 @@ export default function SiteFooter({ settings }: { settings: AcademySettings }) 
           <div>
             <h3 className="text-sm font-bold text-white">{t.footer.quickLinks}</h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-400">
-              <li><Link href="/about" className="hover:text-white">{t.nav.about}</Link></li>
-              <li><Link href="/programs" className="hover:text-white">{t.nav.programs}</Link></li>
-              <li><Link href="/hostel" className="hover:text-white">{t.nav.hostel}</Link></li>
-              <li><Link href="/gallery" className="hover:text-white">{t.nav.gallery}</Link></li>
-              <li><Link href="/achievements" className="hover:text-white">{t.nav.achievements}</Link></li>
+              <li><Link href="/about" className="bail-pop inline-block hover:text-white">{t.nav.about}</Link></li>
+              <li><Link href="/programs" className="bail-pop inline-block hover:text-white">{t.nav.programs}</Link></li>
+              <li><Link href="/hostel" className="bail-pop inline-block hover:text-white">{t.nav.hostel}</Link></li>
+              <li><Link href="/gallery" className="bail-pop inline-block hover:text-white">{t.nav.gallery}</Link></li>
+              <li><Link href="/achievements" className="bail-pop inline-block hover:text-white">{t.nav.achievements}</Link></li>
             </ul>
           </div>
           <div>
             <h3 className="text-sm font-bold text-white">More</h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-400">
-              <li><Link href="/admission" className="hover:text-white">{t.nav.admission}</Link></li>
-              <li><Link href="/trial" className="hover:text-white">{t.nav.trial}</Link></li>
-              <li><Link href="/parent" className="hover:text-white">{t.nav.parentPortal}</Link></li>
-              <li><Link href="/faq" className="hover:text-white">{t.nav.faq}</Link></li>
-              <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
-              <li><Link href="/terms" className="hover:text-white">Terms</Link></li>
-              <li><Link href="/admin/login" className="hover:text-white">{t.nav.admin}</Link></li>
+              <li><Link href="/admission" className="bail-pop inline-block hover:text-white">{t.nav.admission}</Link></li>
+              <li><Link href="/trial" className="bail-pop inline-block hover:text-white">{t.nav.trial}</Link></li>
+              <li><Link href="/parent" className="bail-pop inline-block hover:text-white">{t.nav.parentPortal}</Link></li>
+              <li><Link href="/faq" className="bail-pop inline-block hover:text-white">{t.nav.faq}</Link></li>
+              <li><Link href="/privacy" className="bail-pop inline-block hover:text-white">Privacy</Link></li>
+              <li><Link href="/terms" className="bail-pop inline-block hover:text-white">Terms</Link></li>
+              <li><Link href="/admin/login" className="bail-pop inline-block hover:text-white">{t.nav.admin}</Link></li>
             </ul>
           </div>
         </div>

@@ -4,6 +4,8 @@ import './globals.css';
 import { Suspense } from 'react';
 import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 import RouteProgressBar from '@/components/layout/RouteProgressBar';
+import SmoothScrollProvider from '@/components/motion/SmoothScrollProvider';
+import RollingCricketProgress from '@/components/motion/RollingCricketProgress';
 import { DEFAULT_SETTINGS } from '@/lib/defaults';
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -91,10 +93,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LanguageProvider>
-          <Suspense fallback={null}>
-            <RouteProgressBar />
-          </Suspense>
-          {children}
+          <SmoothScrollProvider>
+            <Suspense fallback={null}>
+              <RouteProgressBar />
+            </Suspense>
+            <RollingCricketProgress />
+            {children}
+          </SmoothScrollProvider>
         </LanguageProvider>
       </body>
     </html>

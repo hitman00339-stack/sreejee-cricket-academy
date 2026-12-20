@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { Check } from 'lucide-react';
-import { CountUp, Reveal, SmoothImage } from '@/components/motion/Reveal';
+import { CountUp, Reveal } from '@/components/motion/Reveal';
+import { CoachBioDrawer, MaskedHeadline, PitchLineDraw } from '@/components/motion/CricketMotion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { PublicSiteData } from '@/lib/data';
 
@@ -13,9 +14,12 @@ export default function AboutClient({ data }: { data: PublicSiteData }) {
     <div className="bg-white">
       <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h1 className="animate-hero-enter font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
-            {t.about.title}
-          </h1>
+          <MaskedHeadline
+            as="h1"
+            immediate
+            lines={[t.about.title]}
+            className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+          />
           <p
             className="animate-hero-enter mt-3 max-w-2xl text-base leading-relaxed text-slate-600"
             style={{ animationDelay: '80ms' }}
@@ -28,15 +32,8 @@ export default function AboutClient({ data }: { data: PublicSiteData }) {
       <section className="scroll-mt-24 py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-4 sm:px-6 md:grid-cols-12 lg:px-8">
           <Reveal variant="slide-left" className="md:col-span-5">
-            <div className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm">
-              <SmoothImage
-                src="/images/coach.jpg"
-                alt="Coach Raj Yadav (Sherra) inside Sree Jee Cricket Academy nets"
-                eager
-                className="aspect-[4/5] w-full object-cover object-[50%_28%] group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-center">
+            <CoachBioDrawer lang={lang} />
+            <div className="mx-auto mt-4 grid max-w-sm grid-cols-2 gap-3 text-center md:mx-0">
               <div className="rounded-2xl border border-slate-200/80 bg-surface-canvas p-4 transition hover:-translate-y-0.5">
                 <CountUp value="5+ Yrs" className="font-heading text-2xl font-extrabold text-navy-900" />
                 <div className="text-sm text-slate-500">Experience</div>
@@ -79,7 +76,7 @@ export default function AboutClient({ data }: { data: PublicSiteData }) {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/admission"
-                className="btn-sheen inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
+                className="btn-seam inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
               >
                 {t.common.joinAcademy}
               </Link>
@@ -95,7 +92,9 @@ export default function AboutClient({ data }: { data: PublicSiteData }) {
       </section>
 
       {data.achievements.length > 0 && (
-        <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
+        <>
+          <PitchLineDraw className="py-2" />
+          <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
@@ -119,6 +118,7 @@ export default function AboutClient({ data }: { data: PublicSiteData }) {
             </ul>
           </div>
         </section>
+        </>
       )}
     </div>
   );

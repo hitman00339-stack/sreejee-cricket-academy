@@ -116,7 +116,7 @@ export default function SiteHeader({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                className={`bail-pop rounded-lg px-3 py-2 text-sm font-semibold transition ${
                   active
                     ? 'bg-slate-100 text-navy-900'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-navy-900'
@@ -133,7 +133,7 @@ export default function SiteHeader({
           <LanguagePill />
           <Link
             href="/admission"
-            className="inline-flex h-10 items-center justify-center rounded-xl bg-cricket-orange px-4 text-sm font-bold text-white transition hover:bg-cricket-orange-dark"
+            className="btn-seam inline-flex h-10 items-center justify-center rounded-xl bg-cricket-orange px-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
           >
             {t.nav.join}
           </Link>
@@ -215,7 +215,7 @@ export default function SiteHeader({
               <Link
                 href="/admission"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange text-base font-bold text-white"
+                className="btn-seam inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange text-base font-bold text-white transition active:scale-[0.98]"
               >
                 {t.common.joinAcademy}
               </Link>
