@@ -48,7 +48,7 @@ export default function FaqClient({ items, whatsapp }: { items: FaqItem[]; whats
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-base leading-relaxed text-slate-600">
+                  <div className="animate-drawer-down px-5 pb-5 text-base leading-relaxed text-slate-600">
                     {lang === 'hi' ? item.answer_hi || item.answer : item.answer}
                   </div>
                 )}

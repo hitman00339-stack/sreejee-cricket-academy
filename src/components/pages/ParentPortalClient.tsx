@@ -70,7 +70,7 @@ export default function ParentPortalClient({ whatsapp }: { whatsapp: string }) {
           </form>
 
           {notice && (
-            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+            <p className="animate-toast-in mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
               {lang === 'hi'
                 ? 'तब तक फीस या हाज़िरी की जानकारी के लिए कोच को व्हाट्सएप करें।'
                 : 'For now, message Coach Raj Yadav on WhatsApp for fee or attendance updates.'}

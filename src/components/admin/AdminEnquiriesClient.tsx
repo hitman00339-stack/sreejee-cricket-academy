@@ -155,7 +155,7 @@ export default function AdminEnquiriesClient({
       {refreshing && <AdminListSkeleton rows={4} embedded />}
 
       {toast && (
-        <div className="rounded-xl border border-navy-200 bg-navy-900 px-4 py-3 text-xs font-bold text-white shadow">
+        <div className="animate-toast-in rounded-xl border border-navy-200 bg-navy-900 px-4 py-3 text-xs font-bold text-white shadow">
           {toast}
         </div>
       )}
@@ -212,7 +212,7 @@ export default function AdminEnquiriesClient({
             const busy = busyId === row.id;
             const draft = noteDrafts[row.id] ?? row.notes ?? '';
             return (
-              <article key={row.id} className="card-surface p-5 sm:p-6">
+              <article key={row.id} className="animate-hero-enter card-surface p-5 transition hover:shadow-md sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">

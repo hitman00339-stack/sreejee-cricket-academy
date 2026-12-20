@@ -169,7 +169,7 @@ export default function AdmissionWizard({
     return (
       <div className="bg-surface-canvas px-4 py-16 sm:px-6">
         <div className="card-surface mx-auto max-w-2xl p-8 text-center sm:p-12">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cricket-green/15 text-cricket-green">
+          <div className="animate-check-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cricket-green/15 text-cricket-green">
             <CheckCircle2 className="h-9 w-9" />
           </div>
           <h1 className="mt-5 text-2xl font-extrabold text-navy-900 sm:text-3xl">{t.admission.thankYouTitle}</h1>
@@ -274,7 +274,7 @@ export default function AdmissionWizard({
           </div>
 
           {error && (
-            <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+            <div className="animate-toast-in mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
               {error}
             </div>
           )}

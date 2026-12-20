@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Bed, Check, ShieldCheck, Utensils, Clock } from 'lucide-react';
+import { Bed, Check, Clock, ShieldCheck, Utensils } from 'lucide-react';
+import { Reveal } from '@/components/motion/Reveal';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { PublicSiteData } from '@/lib/data';
 
@@ -15,24 +16,35 @@ export default function HostelClient({}: { data: PublicSiteData }) {
       <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <div>
-            <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-cricket-green-dark">
+            <span className="animate-hero-enter inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-cricket-green-dark">
               ₹7,000/month
             </span>
-            <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
+            <h1
+              className="animate-hero-enter mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl"
+              style={{ animationDelay: '70ms' }}
+            >
               {t.hostel.title}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">{t.hostel.feeLabel}</p>
-            <div className="mt-7">
+            <p
+              className="animate-hero-enter mt-3 text-base leading-relaxed text-slate-600"
+              style={{ animationDelay: '140ms' }}
+            >
+              {t.hostel.feeLabel}
+            </p>
+            <div className="animate-hero-enter mt-7" style={{ animationDelay: '210ms' }}>
               <Link
                 href="/admission?program=hostel"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:bg-cricket-orange-dark"
+                className="btn-sheen inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
               >
                 {t.common.enquireHostel}
               </Link>
             </div>
           </div>
 
-          <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-2xl border border-navy-800 bg-gradient-to-br from-navy-900 via-[#0E2E56] to-navy-950 p-6 text-white shadow-sm sm:p-8">
+          <div
+            className="animate-hero-media relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-2xl border border-navy-800 bg-gradient-to-br from-navy-900 via-[#0E2E56] to-navy-950 p-6 text-white shadow-sm sm:p-8"
+            style={{ animationDelay: '120ms' }}
+          >
             <svg
               viewBox="0 0 400 220"
               className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]"
@@ -72,53 +84,54 @@ export default function HostelClient({}: { data: PublicSiteData }) {
         </div>
       </section>
 
-      {/* 4 short facility cards (2x2) */}
-      <section className="py-14 md:py-20">
+      <section className="scroll-mt-24 py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
             {t.hostel.facilities.map((fac, idx) => {
               const Icon = FAC_ICONS[idx] || Bed;
               return (
-                <div
-                  key={fac.title}
-                  className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-900">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h2 className="font-heading text-lg font-bold text-navy-900">{fac.title}</h2>
+                <Reveal key={fac.title} delay={idx * 75}>
+                  <div className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md active:scale-[0.98] sm:p-6">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-900 transition-transform duration-200 group-hover:-translate-y-0.5">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <h2 className="font-heading text-lg font-bold text-navy-900">{fac.title}</h2>
+                    </div>
+                    <p className="mt-3 text-base leading-relaxed text-slate-600">{fac.desc}</p>
                   </div>
-                  <p className="mt-3 text-base leading-relaxed text-slate-600">{fac.desc}</p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Daily Routine List + House Rules */}
-      <section className="border-t border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-12 lg:px-8">
           <div className="md:col-span-7">
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
-              {t.hostel.routineTitle}
-            </h2>
+            <Reveal>
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
+                {t.hostel.routineTitle}
+              </h2>
+            </Reveal>
             <ul className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-              {t.hostel.routine.map((step) => (
-                <li key={step.time} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:gap-5">
-                  <span className="w-36 shrink-0 text-sm font-bold tabular-nums text-navy-900">
-                    {step.time}
-                  </span>
-                  <div className="text-base text-slate-700">
-                    <span className="font-semibold text-navy-900">{step.title}</span> — {step.desc}
-                  </div>
-                </li>
+              {t.hostel.routine.map((step, idx) => (
+                <Reveal key={step.time} delay={idx * 55}>
+                  <li className="flex flex-col gap-1 px-5 py-4 transition hover:bg-slate-50/70 sm:flex-row sm:items-center sm:gap-5">
+                    <span className="w-36 shrink-0 text-sm font-bold tabular-nums text-navy-900">
+                      {step.time}
+                    </span>
+                    <div className="text-base text-slate-700">
+                      <span className="font-semibold text-navy-900">{step.title}</span> — {step.desc}
+                    </div>
+                  </li>
+                </Reveal>
               ))}
             </ul>
           </div>
 
-          <div className="md:col-span-5">
+          <Reveal delay={90} className="md:col-span-5">
             <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
               {t.hostel.rulesTitle}
             </h2>
@@ -133,12 +146,12 @@ export default function HostelClient({}: { data: PublicSiteData }) {
             <div className="mt-6">
               <Link
                 href="/admission?program=hostel"
-                className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:bg-cricket-orange-dark"
+                className="btn-sheen inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
               >
                 {t.common.enquireHostel}
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

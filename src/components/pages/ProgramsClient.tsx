@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Reveal } from '@/components/motion/Reveal';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import type { PublicSiteData } from '@/lib/data';
 
@@ -11,52 +12,57 @@ export default function ProgramsClient({ data }: { data: PublicSiteData }) {
     <div className="bg-white">
       <section className="scroll-mt-24 border-b border-slate-200/80 bg-surface-canvas pb-14 pt-8 md:scroll-mt-28 md:pb-20 md:pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
+          <h1 className="animate-hero-enter font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
             {t.programs.title}
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">{t.programs.sub}</p>
+          <p
+            className="animate-hero-enter mt-3 max-w-2xl text-base leading-relaxed text-slate-600"
+            style={{ animationDelay: '80ms' }}
+          >
+            {t.programs.sub}
+          </p>
         </div>
       </section>
 
-      {/* 3 Clean Batch Cards */}
-      <section className="py-14 md:py-20">
+      <section className="scroll-mt-24 py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
-            {t.programs.batchesHeading}
-          </h2>
+          <Reveal>
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
+              {t.programs.batchesHeading}
+            </h2>
+          </Reveal>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-            {data.batches.map((b) => (
-              <div
-                key={b.id}
-                className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6"
-              >
-                <h3 className="font-heading text-lg font-bold text-navy-900">
-                  {lang === 'hi' ? b.name_hi || b.name : b.name}
-                </h3>
-                <div className="mt-2 space-y-1 text-sm text-slate-500">
-                  <div className="tabular-nums">
-                    {b.start_time.slice(0, 5)} – {b.end_time.slice(0, 5)} •{' '}
-                    {lang === 'hi' ? b.days_hi || b.days : b.days}
-                  </div>
-                  <div>
-                    {b.level} • {b.capacity} {t.programs.tableCols.capacity.toLowerCase()}
+            {data.batches.map((b, idx) => (
+              <Reveal key={b.id} delay={idx * 75}>
+                <div className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md active:scale-[0.98] sm:p-6">
+                  <h3 className="font-heading text-lg font-bold text-navy-900">
+                    {lang === 'hi' ? b.name_hi || b.name : b.name}
+                  </h3>
+                  <div className="mt-2 space-y-1 text-sm text-slate-500">
+                    <div className="tabular-nums">
+                      {b.start_time.slice(0, 5)} – {b.end_time.slice(0, 5)} •{' '}
+                      {lang === 'hi' ? b.days_hi || b.days : b.days}
+                    </div>
+                    <div>
+                      {b.level} • {b.capacity} {t.programs.tableCols.capacity.toLowerCase()}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Single Clean Fee Table (stacked rows on mobile, aligned table on desktop) */}
-      <section className="border-t border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+      <section className="scroll-mt-24 border-t border-slate-200/80 bg-surface-canvas py-14 md:scroll-mt-28 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
-            {t.programs.feesHeading}
-          </h2>
+          <Reveal>
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
+              {t.programs.feesHeading}
+            </h2>
+          </Reveal>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-            {/* Desktop table */}
+          <Reveal delay={80} className="mt-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <table className="hidden w-full text-left md:table">
               <thead className="border-b border-slate-200 bg-slate-50 text-sm font-bold text-navy-900">
                 <tr>
@@ -66,8 +72,12 @@ export default function ProgramsClient({ data }: { data: PublicSiteData }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-base text-slate-700">
-                {data.feePlans.map((plan) => (
-                  <tr key={plan.id}>
+                {data.feePlans.map((plan, idx) => (
+                  <tr
+                    key={plan.id}
+                    className="animate-hero-enter transition hover:bg-slate-50/70"
+                    style={{ animationDelay: `${idx * 60}ms` }}
+                  >
                     <td className="px-6 py-4 font-bold text-navy-900">
                       {lang === 'hi' ? plan.name_hi || plan.name : plan.name}
                     </td>
@@ -85,10 +95,13 @@ export default function ProgramsClient({ data }: { data: PublicSiteData }) {
               </tbody>
             </table>
 
-            {/* Mobile stacked rows */}
             <div className="divide-y divide-slate-200 md:hidden">
-              {data.feePlans.map((plan) => (
-                <div key={plan.id} className="space-y-1 p-5">
+              {data.feePlans.map((plan, idx) => (
+                <div
+                  key={plan.id}
+                  className="animate-hero-enter space-y-1 p-5"
+                  style={{ animationDelay: `${idx * 55}ms` }}
+                >
                   <div className="flex items-baseline justify-between gap-3">
                     <div className="font-heading text-base font-bold text-navy-900">
                       {lang === 'hi' ? plan.name_hi || plan.name : plan.name}
@@ -106,25 +119,25 @@ export default function ProgramsClient({ data }: { data: PublicSiteData }) {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Reveal delay={120} className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-slate-500">{t.programs.hostelNote}</p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/admission"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:bg-cricket-orange-dark"
+                className="btn-sheen inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-cricket-orange-dark active:scale-[0.98]"
               >
                 {t.common.joinAcademy}
               </Link>
               <Link
                 href="/trial"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-navy-900 hover:bg-slate-50"
+                className="inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-navy-900 transition hover:bg-slate-50 active:scale-[0.98]"
               >
                 {t.common.bookFreeTrial}
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

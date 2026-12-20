@@ -154,8 +154,8 @@ export default function ContactForm({ settings, isLiveDb }: { settings: AcademyS
             )}
 
             {sent ? (
-              <div className="mt-6 rounded-2xl bg-green-50 p-6 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-cricket-green" />
+              <div className="animate-hero-enter mt-6 rounded-2xl bg-green-50 p-6 text-center">
+                <CheckCircle2 className="animate-check-pop mx-auto h-10 w-10 text-cricket-green" />
                 <p className="mt-3 text-sm font-bold text-navy-900">{t.contact.sentOk}</p>
               </div>
             ) : (
@@ -169,7 +169,7 @@ export default function ContactForm({ settings, isLiveDb }: { settings: AcademyS
                   onChange={(e) => setHp(e.target.value)}
                 />
                 {error && (
-                  <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                  <div className="animate-toast-in rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
                     {error}
                   </div>
                 )}

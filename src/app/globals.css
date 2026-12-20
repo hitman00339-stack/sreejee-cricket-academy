@@ -150,7 +150,7 @@
 @keyframes sjPageEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -349,7 +349,7 @@
 }
 
 .animate-page-enter {
-  animation: sjPageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sjPageEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-sheet-up {
@@ -471,6 +471,125 @@
   will-change: transform;
 }
 
+/* Smooth GPU-only scroll reveal system (cubic-bezier expo easing) */
+.sj-reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.sj-reveal-up { transform: translate3d(0, 20px, 0); }
+.sj-reveal-fade { transform: translate3d(0, 0, 0); }
+.sj-reveal-scale { transform: scale(0.96); }
+.sj-reveal-left { transform: translate3d(-22px, 0, 0); }
+.sj-reveal-right { transform: translate3d(22px, 0, 0); }
+.sj-reveal-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Staggered immediate hero entrance (no IO wait) */
+@keyframes sjHeroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sjHeroMediaIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sjHeroKenBurns {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes sjCheckPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  65% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sjToastIn {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sjDrawerDown {
+  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sjGlowPulseOnce {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+@keyframes sjSubtleSheen {
+  0% { transform: translate3d(-120%, 0, 0); }
+  100% { transform: translate3d(220%, 0, 0); }
+}
+
+.animate-hero-enter {
+  animation: sjHeroEnter 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-media {
+  animation: sjHeroMediaIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ken-burns {
+  animation: sjHeroKenBurns 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-check-pop {
+  animation: sjCheckPop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: sjToastIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-down {
+  animation: sjDrawerDown 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wa-pulse-once {
+  animation: sjGlowPulseOnce 1.2s ease-out 0.6s 1 both;
+}
+
+/* Clean hover sheen for primary CTA buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: translate3d(-140%, 0, 0);
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  animation: sjSubtleSheen 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Scroll reveal helper classes */
 .reveal-base {
   opacity: 0;
@@ -497,6 +616,14 @@ body[data-sheet-open='true'] .mobile-bottom-dock {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-page-enter,
+  .animate-hero-enter,
+  .animate-hero-media,
+  .animate-ken-burns,
+  .animate-check-pop,
+  .animate-toast-in,
+  .animate-drawer-down,
+  .animate-wa-pulse-once,
+  .btn-sheen:hover::after,
   .animate-sheet-up,
   .animate-dialog-in,
   .animate-step-next,
@@ -527,6 +654,7 @@ body[data-sheet-open='true'] .mobile-bottom-dock {
     animation: sjOpacityPulse 1.8s ease-in-out infinite !important;
   }
 
+  .sj-reveal,
   .reveal-base {
     opacity: 1 !important;
     transform: none !important;

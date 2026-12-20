@@ -163,7 +163,7 @@ export default function SiteHeader({
             aria-hidden="true"
           />
           <nav
-            className="sheet-scroll relative max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-8 pt-2 shadow-xl"
+            className="sheet-scroll animate-drawer-down relative max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-8 pt-2 shadow-xl"
             aria-label="Mobile Navigation"
           >
             <div className="flex flex-col divide-y divide-slate-100">

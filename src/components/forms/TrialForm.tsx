@@ -69,7 +69,7 @@ export default function TrialForm({ whatsapp, isLiveDb }: { whatsapp: string; is
     return (
       <div className="bg-surface-canvas px-4 py-16 sm:px-6">
         <div className="card-surface mx-auto max-w-xl p-8 text-center sm:p-10">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cricket-green/15 text-cricket-green">
+          <div className="animate-check-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cricket-green/15 text-cricket-green">
             <CheckCircle2 className="h-9 w-9" />
           </div>
           <h1 className="mt-5 text-2xl font-extrabold text-navy-900">{t.trial.successTitle}</h1>
@@ -126,7 +126,7 @@ export default function TrialForm({ whatsapp, isLiveDb }: { whatsapp: string; is
             onChange={(e) => setForm({ ...form, website_hp: e.target.value })}
           />
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+            <div className="animate-toast-in rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
               {error}
             </div>
           )}

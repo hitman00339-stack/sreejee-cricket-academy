@@ -94,7 +94,7 @@ export default function AdminTrialsClient({
       {refreshing && <AdminListSkeleton rows={4} embedded />}
 
       {toast && (
-        <div className="rounded-xl bg-navy-900 px-4 py-3 text-xs font-bold text-white shadow">{toast}</div>
+        <div className="animate-toast-in rounded-xl bg-navy-900 px-4 py-3 text-xs font-bold text-white shadow">{toast}</div>
       )}
 
       {!isLiveDb && (
@@ -113,7 +113,7 @@ export default function AdminTrialsClient({
           rows.map((tr) => {
             const busy = busyId === tr.id;
             return (
-              <article key={tr.id} className="card-surface flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <article key={tr.id} className="animate-hero-enter card-surface flex flex-col gap-4 p-5 transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-base font-extrabold text-navy-900">{tr.student_name}</h2>

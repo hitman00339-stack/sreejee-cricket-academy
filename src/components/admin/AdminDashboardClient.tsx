@@ -62,7 +62,7 @@ export default function AdminDashboardClient({
         ].map((card) => (
           <div
             key={card.label}
-            className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm"
+            className="animate-hero-enter rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
           >
             <div className="font-heading text-2xl font-extrabold tabular-nums text-navy-900 md:text-3xl">
               {card.value}
