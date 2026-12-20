@@ -46,19 +46,18 @@ export default function ContactForm({ settings, isLiveDb }: { settings: AcademyS
 
   return (
     <div className="bg-surface-canvas pb-20">
-      <section className="bg-navy-900 py-12 text-white sm:py-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cricket-orange">
-            {t.nav.contact}
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">{t.contact.title}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300">{t.contact.sub}</p>
+      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
+            {t.contact.title}
+          </h1>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">{t.contact.sub}</p>
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-10 lg:grid-cols-12 sm:px-6">
-        <div className="space-y-5 lg:col-span-5">
-          <div className="card-surface space-y-5 p-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pt-12 sm:px-6 md:grid-cols-2 lg:px-8">
+        <div className="space-y-5">
+          <div className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
             <a
               href={`tel:${settings.phone.replace(/\s+/g, '')}`}
               className="flex items-start gap-3.5 rounded-xl p-2 transition hover:bg-navy-50"
@@ -145,9 +144,9 @@ export default function ContactForm({ settings, isLiveDb }: { settings: AcademyS
           )}
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="card-surface p-6 sm:p-8">
-            <h2 className="text-xl font-extrabold text-navy-900">{t.contact.formTitle}</h2>
+        <div>
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <h2 className="font-heading text-xl font-bold text-navy-900">{t.contact.formTitle}</h2>
             {!isLiveDb && (
               <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                 {t.common.demoNotice}

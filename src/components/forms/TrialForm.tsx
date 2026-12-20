@@ -106,18 +106,17 @@ export default function TrialForm({ whatsapp, isLiveDb }: { whatsapp: string; is
 
   return (
     <div className="bg-surface-canvas pb-20">
-      <section className="bg-navy-900 py-12 text-white sm:py-14">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cricket-orange">
-            {t.nav.trial}
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">{t.trial.title}</h1>
-          <p className="mt-2 text-sm text-slate-300">{t.trial.sub}</p>
+      <section className="border-b border-slate-200/80 bg-surface-canvas py-12 md:py-16">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
+          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
+            {t.trial.title}
+          </h1>
+          <p className="mt-2 text-base text-slate-600">{t.trial.sub}</p>
         </div>
       </section>
 
       <div className="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
-        <form onSubmit={handleSubmit} className="card-surface space-y-4 p-6 sm:p-8">
+        <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
           <input
             type="text"
             tabIndex={-1}

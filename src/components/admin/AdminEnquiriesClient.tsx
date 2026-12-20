@@ -130,29 +130,25 @@ export default function AdminEnquiriesClient({
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-5xl space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-navy-900 sm:text-3xl">Enquiries &amp; Admissions</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            One-tap Approve creates linked parent &amp; student records and logs welcome confirmation.
-          </p>
+          <h1 className="font-heading text-2xl font-extrabold text-navy-900 md:text-3xl">Enquiries</h1>
+          <p className="mt-1 text-base text-slate-600">Call parents, add notes, or approve admissions.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           {isLiveDb && (
             <button
               type="button"
               disabled={refreshing}
               onClick={refreshRows}
-              className="btn-outline-navy min-h-[40px] px-3.5 py-2 text-xs"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-navy-900 hover:bg-slate-50"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               Refresh
             </button>
           )}
-          <span className="rounded-full bg-navy-100 px-3.5 py-1.5 text-xs font-extrabold tabular-nums text-navy-900">
-            {filtered.length} showing
-          </span>
+          <span className="text-sm font-bold tabular-nums text-slate-500">{filtered.length} total</span>
         </div>
       </div>
 

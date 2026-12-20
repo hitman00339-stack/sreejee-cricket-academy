@@ -12,46 +12,43 @@ export default function FaqClient({ items, whatsapp }: { items: FaqItem[]; whats
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
-    <div className="bg-surface-canvas pb-20">
-      <section className="bg-navy-900 py-14 text-white sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cricket-orange">
-            {t.nav.faq}
-          </span>
-          <h1 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
-            {lang === 'hi' ? 'अक्सर पूछे जाने वाले प्रश्न (FAQ)' : 'Frequently Asked Questions'}
+    <div className="bg-white pb-16">
+      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
+            {lang === 'hi' ? 'अक्सर पूछे जाने वाले सवाल' : 'Frequently Asked Questions'}
           </h1>
-          <p className="mt-3 text-sm text-slate-300 sm:text-base">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
             {lang === 'hi'
-              ? 'प्रवेश, हॉस्टल, फीस, ट्रायल और सुरक्षा से जुड़े सभी जवाब।'
-              : 'Clear answers about admissions, ₹7,000/month hostel, timings, free trials, and child safety.'}
+              ? 'प्रवेश, हॉस्टल और फीस से जुड़े सीधे जवाब।'
+              : 'Short answers about admissions, hostel, fees, and trials.'}
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
-        <div className="space-y-3">
+      <div className="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+        <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
           {items.map((item) => {
             const isOpen = openId === item.id;
             return (
-              <div key={item.id} className="card-surface overflow-hidden">
+              <div key={item.id}>
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-sm font-extrabold text-navy-900 sm:text-base">
+                  <span className="text-base font-bold text-navy-900">
                     {lang === 'hi' ? item.question_hi || item.question : item.question}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-cricket-orange transition-transform ${
+                    className={`h-5 w-5 shrink-0 text-slate-500 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="border-t border-surface-border px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
+                  <div className="px-5 pb-5 text-base leading-relaxed text-slate-600">
                     {lang === 'hi' ? item.answer_hi || item.answer : item.answer}
                   </div>
                 )}
@@ -60,26 +57,29 @@ export default function FaqClient({ items, whatsapp }: { items: FaqItem[]; whats
           })}
         </div>
 
-        <div className="mt-10 rounded-2xl bg-navy-900 p-7 text-center text-white">
-          <h2 className="text-xl font-extrabold text-white">
-            {lang === 'hi' ? 'कोई और प्रश्न है?' : 'Still have a question?'}
-          </h2>
-          <p className="mt-2 text-sm text-slate-300">
-            {lang === 'hi'
-              ? 'कोच राज यादव से सीधे व्हाट्सएप पर बात करें या फ्री ट्रायल बुक करें।'
-              : 'Message Coach Raj Yadav directly on WhatsApp or book a free trial session.'}
-          </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+        <div className="mt-10 flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-surface-canvas p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-navy-900">
+              {lang === 'hi' ? 'कोई और सवाल?' : 'Have another question?'}
+            </h2>
+            <p className="text-sm text-slate-500">
+              {lang === 'hi' ? 'कोच से सीधे बात करें।' : 'Message Coach Raj Yadav directly.'}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
             <a
               href={buildWhatsAppLink(whatsapp, 'Hi Coach Raj Yadav, I have a question about Sree Jee Cricket Academy.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-cricket-green px-5 text-sm font-bold text-white hover:bg-cricket-green-dark"
             >
               <MessageCircle className="h-4 w-4" />
               {t.common.whatsappUs}
             </a>
-            <Link href="/trial" className="btn-primary">
+            <Link
+              href="/trial"
+              className="inline-flex h-12 items-center justify-center rounded-xl bg-navy-900 px-5 text-sm font-bold text-white hover:bg-navy-800"
+            >
               {t.common.bookFreeTrial}
             </Link>
           </div>

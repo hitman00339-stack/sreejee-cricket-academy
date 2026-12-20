@@ -213,17 +213,16 @@ export default function AdmissionWizard({
 
   return (
     <div className="bg-surface-canvas pb-20">
-      <section className="bg-navy-900 py-12 text-white sm:py-14">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cricket-orange">
-            {t.nav.join}
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">{t.admission.title}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300">{t.admission.sub}</p>
+      <section className="border-b border-slate-200/80 bg-surface-canvas py-12 md:py-16">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
+          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
+            {t.admission.title}
+          </h1>
+          <p className="mt-2 text-base text-slate-600">{t.admission.sub}</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 pt-8 sm:px-6">
+      <div className="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
         {!isLiveDb && (
           <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900">
             {t.common.demoNotice}
@@ -260,7 +259,7 @@ export default function AdmissionWizard({
           })}
         </ol>
 
-        <form onSubmit={handleSubmit} className="card-surface overflow-x-clip p-6 pb-24 sm:p-8" noValidate>
+        <form onSubmit={handleSubmit} className="overflow-x-clip rounded-2xl border border-slate-200/80 bg-white p-5 pb-24 shadow-sm sm:p-6" noValidate>
           {/* Honeypot */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="website_hp">Website</label>

@@ -1,91 +1,114 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Bed, CheckCircle2, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
-import { CricketBallIcon, ScrollReveal } from '@/components/cricket/CricketAnimations';
+import { Bed, Check, ShieldCheck, Utensils, Clock } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
-import { buildWhatsAppLink } from '@/lib/security';
 import type { PublicSiteData } from '@/lib/data';
 
-export default function HostelClient({ data }: { data: PublicSiteData }) {
-  const { lang, t } = useLanguage();
-  const waHref = buildWhatsAppLink(
-    data.settings.whatsapp,
-    lang === 'hi'
-      ? 'नमस्ते राज यादव सर, मुझे श्री जी क्रिकेट अकादमी हॉस्टल (₹7,000/माह) के बारे में जानकारी चाहिए।'
-      : 'Hi Coach Raj Yadav, I would like to enquire about the Hostel program (₹7,000/month).'
-  );
+const FAC_ICONS = [Bed, Utensils, Clock, ShieldCheck];
+
+export default function HostelClient({}: { data: PublicSiteData }) {
+  const { t } = useLanguage();
 
   return (
-    <div>
-      <section className="bg-navy-900 py-14 text-white pitch-pattern sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-cricket-green/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-green-300">
-            <Bed className="h-3.5 w-3.5" />
-            ~25 Beds &bull; ₹7,000/mo
-          </span>
-          <h1 className="mt-4 font-heading text-3xl font-extrabold text-white sm:text-5xl">{t.hostel.title}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-200 sm:text-base">{t.hostel.sub}</p>
-          <div className="mt-6 inline-flex rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-orange-200 sm:text-sm">
-            {t.hostel.feeLabel}
+    <div className="bg-white">
+      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+          <div>
+            <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-cricket-green-dark">
+              ₹7,000/month
+            </span>
+            <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
+              {t.hostel.title}
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">{t.hostel.feeLabel}</p>
+            <div className="mt-7">
+              <Link
+                href="/admission?program=hostel"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:bg-cricket-orange-dark"
+              >
+                {t.common.enquireHostel}
+              </Link>
+            </div>
           </div>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/admission?program=hostel" className="btn-primary">
-              <span>{t.common.enquireHostel}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              <MessageCircle className="h-4 w-4" />
-              <span>{t.common.whatsappUs}</span>
-            </a>
+
+          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-navy-900 shadow-sm">
+            <img
+              src="/images/hostel.svg"
+              alt="Sree Jee Cricket Academy hostel"
+              decoding="async"
+              className="aspect-[16/10] w-full object-cover"
+            />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-navy-900 shadow-card">
-            <img src="/images/hostel.svg" alt="Hostel rooms and study desks" decoding="async" className="aspect-[16/10] w-full object-cover" />
+      {/* 4 short facility cards (2x2) */}
+      <section className="py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {t.hostel.facilities.map((fac, idx) => {
+              const Icon = FAC_ICONS[idx] || Bed;
+              return (
+                <div
+                  key={fac.title}
+                  className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-900">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h2 className="font-heading text-lg font-bold text-navy-900">{fac.title}</h2>
+                  </div>
+                  <p className="mt-3 text-base leading-relaxed text-slate-600">{fac.desc}</p>
+                </div>
+              );
+            })}
           </div>
-          <div className="card-surface flex flex-col justify-center p-7">
-            <div className="flex items-center gap-2 text-cricket-green">
-              <ShieldCheck className="h-6 w-6" />
-              <h2 className="font-heading text-2xl font-extrabold text-navy-900">{t.hostel.rulesTitle}</h2>
-            </div>
-            <ul className="mt-5 space-y-3 text-sm text-slate-700">
-              {t.hostel.rules.map((r) => (
-                <li key={r} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cricket-green" />
-                  <span>{r}</span>
+        </div>
+      </section>
+
+      {/* Daily Routine List + House Rules */}
+      <section className="border-t border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-12 lg:px-8">
+          <div className="md:col-span-7">
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
+              {t.hostel.routineTitle}
+            </h2>
+            <ul className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+              {t.hostel.routine.map((step) => (
+                <li key={step.time} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:gap-5">
+                  <span className="w-36 shrink-0 text-sm font-bold tabular-nums text-navy-900">
+                    {step.time}
+                  </span>
+                  <div className="text-base text-slate-700">
+                    <span className="font-semibold text-navy-900">{step.title}</span> — {step.desc}
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
 
-        <div className="mt-14">
-          <div className="flex items-center gap-2">
-            <Clock className="h-6 w-6 text-cricket-orange" />
-            <h2 className="font-heading text-2xl font-extrabold text-navy-900 sm:text-3xl">
-              {t.hostel.routineTitle}
+          <div className="md:col-span-5">
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy-900 md:text-3xl">
+              {t.hostel.rulesTitle}
             </h2>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.hostel.routine.map((step, i) => (
-              <ScrollReveal key={step.time} delay={i * 55}>
-                <div className="card-surface h-full p-5 transition hover:-translate-y-1 hover:shadow-card-hover">
-                  <div className="flex items-center justify-between">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-cricket-orange">
-                      {step.time}
-                    </div>
-                    {i % 2 === 1 && <CricketBallIcon className="h-4 w-4 opacity-70" />}
-                  </div>
-                  <h3 className="mt-1.5 font-heading text-base font-extrabold text-navy-900">{step.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{step.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
+            <ul className="mt-6 space-y-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+              {t.hostel.rules.map((r) => (
+                <li key={r} className="flex items-start gap-2.5 text-base text-slate-700">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-cricket-green" />
+                  <span>{r}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <Link
+                href="/admission?program=hostel"
+                className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange px-6 text-sm font-bold text-white transition hover:bg-cricket-orange-dark"
+              >
+                {t.common.enquireHostel}
+              </Link>
+            </div>
           </div>
         </div>
       </section>

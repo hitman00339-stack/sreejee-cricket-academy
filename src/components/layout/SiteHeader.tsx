@@ -19,7 +19,7 @@ export default function SiteHeader({
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -42,7 +42,7 @@ export default function SiteHeader({
     { href: '/programs', label: t.nav.programs },
     { href: '/hostel', label: t.nav.hostel },
     { href: '/gallery', label: t.nav.gallery },
-    { href: '/achievements', label: t.nav.achievements },
+    { href: '/admission', label: t.nav.admission },
     { href: '/contact', label: t.nav.contact },
   ];
 
@@ -50,7 +50,7 @@ export default function SiteHeader({
 
   const LanguagePill = () => (
     <div
-      className="relative inline-grid grid-cols-2 items-center rounded-full border border-slate-200/90 bg-slate-100/90 p-0.5 text-[11px] font-extrabold"
+      className="relative inline-grid grid-cols-2 items-center rounded-full border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold"
       role="group"
       aria-label="Language switch"
     >
@@ -85,47 +85,32 @@ export default function SiteHeader({
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-all duration-200 ${
-        scrolled
-          ? 'border-slate-200/90 bg-white/90 shadow-[0_8px_24px_-16px_rgba(11,31,58,0.28)]'
-          : 'border-slate-200/60 bg-white/80'
+      className={`sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? 'shadow-sm' : ''
       }`}
     >
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 transition-all duration-200 sm:px-6 lg:px-8 ${
-          scrolled ? 'py-2' : 'py-3'
-        }`}
-      >
-        <Link href="/" className="pressable flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-          <div
-            className={`flex shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white shadow-sm ring-2 ring-cricket-orange/30 transition-all duration-200 ${
-              scrolled ? 'h-9 w-9' : 'h-10 w-10'
-            }`}
-          >
-            <Shield className={scrolled ? 'h-4 w-4 text-cricket-orange' : 'h-5 w-5 text-cricket-orange'} />
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-white">
+            <Shield className="h-4 w-4 text-cricket-orange" />
           </div>
-          <div className="min-w-0 leading-tight">
-            <div className="truncate font-heading text-sm font-extrabold text-navy-900 sm:text-[15px]">
-              {brandDisplay}
-            </div>
-            <div className="truncate text-[10px] font-bold uppercase tracking-wider text-cricket-orange">
-              {t.brand.coach}
-            </div>
-          </div>
+          <span className="truncate font-heading text-sm font-extrabold text-navy-900 sm:text-base">
+            {brandDisplay}
+          </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main Navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main Navigation">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`pressable rounded-xl px-3 py-2 text-xs font-bold transition ${
+                className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
                   active
-                    ? 'bg-navy-900 text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-navy-50 hover:text-navy-900'
+                    ? 'bg-slate-100 text-navy-900'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-navy-900'
                 }`}
               >
                 {item.label}
@@ -134,30 +119,24 @@ export default function SiteHeader({
           })}
         </nav>
 
-        {/* Desktop Right Actions */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        {/* Desktop Right */}
+        <div className="hidden items-center gap-3 lg:flex">
           <LanguagePill />
           <Link
-            href="/parent"
-            className="pressable rounded-xl px-2.5 py-2 text-xs font-bold text-navy-800 hover:bg-navy-50"
-          >
-            {t.nav.parentPortal}
-          </Link>
-          <Link
             href="/admission"
-            className="btn-primary px-4 py-2.5 text-xs"
+            className="inline-flex h-10 items-center justify-center rounded-xl bg-cricket-orange px-4 text-sm font-bold text-white transition hover:bg-cricket-orange-dark"
           >
             {t.nav.join}
           </Link>
         </div>
 
-        {/* Mobile Controls */}
+        {/* Mobile Right */}
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <LanguagePill />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200/90 bg-white text-navy-900 shadow-sm"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy-900"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -166,19 +145,19 @@ export default function SiteHeader({
         </div>
       </div>
 
-      {/* Mobile Drawer Overlay */}
+      {/* Mobile Menu */}
       {open ? (
-        <div className="fixed inset-x-0 bottom-0 top-[60px] z-50 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-16 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-navy-950/35 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-navy-950/30"
             onClick={() => setOpen(false)}
             aria-hidden="true"
           />
           <nav
-            className="sheet-scroll animate-page-enter relative max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-8 pt-3 shadow-2xl"
+            className="sheet-scroll relative max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-8 pt-2 shadow-xl"
             aria-label="Mobile Navigation"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col divide-y divide-slate-100">
               {navItems.map((item) => {
                 const active = pathname === item.href;
                 return (
@@ -186,8 +165,8 @@ export default function SiteHeader({
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`pressable flex min-h-[48px] items-center rounded-2xl px-4 text-sm font-bold ${
-                      active ? 'bg-navy-900 text-white' : 'text-slate-700 hover:bg-navy-50'
+                    className={`flex min-h-[50px] items-center px-2 text-base font-semibold ${
+                      active ? 'text-cricket-orange-dark' : 'text-navy-900'
                     }`}
                   >
                     {item.label}
@@ -195,31 +174,42 @@ export default function SiteHeader({
                 );
               })}
               <Link
+                href="/achievements"
+                onClick={() => setOpen(false)}
+                className="flex min-h-[50px] items-center px-2 text-base font-semibold text-navy-900"
+              >
+                {t.nav.achievements}
+              </Link>
+              <Link
                 href="/trial"
                 onClick={() => setOpen(false)}
-                className="pressable flex min-h-[48px] items-center rounded-2xl px-4 text-sm font-bold text-cricket-green-dark hover:bg-green-50"
+                className="flex min-h-[50px] items-center px-2 text-base font-semibold text-cricket-green-dark"
               >
                 {t.nav.trial}
               </Link>
               <Link
                 href="/parent"
                 onClick={() => setOpen(false)}
-                className="pressable flex min-h-[48px] items-center rounded-2xl px-4 text-sm font-bold text-navy-800 hover:bg-navy-50"
+                className="flex min-h-[50px] items-center px-2 text-base font-medium text-slate-600"
               >
                 {t.nav.parentPortal}
               </Link>
               <Link
                 href="/admin/login"
                 onClick={() => setOpen(false)}
-                className="pressable flex min-h-[44px] items-center rounded-2xl px-4 text-xs font-semibold text-slate-500 hover:bg-slate-50"
+                className="flex min-h-[48px] items-center px-2 text-sm text-slate-500"
               >
                 {t.nav.admin}
               </Link>
-              <div className="pt-3">
-                <Link href="/admission" onClick={() => setOpen(false)} className="btn-primary min-h-[48px] w-full">
-                  {t.nav.join}
-                </Link>
-              </div>
+            </div>
+            <div className="pt-4">
+              <Link
+                href="/admission"
+                onClick={() => setOpen(false)}
+                className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-cricket-orange text-base font-bold text-white"
+              >
+                {t.common.joinAcademy}
+              </Link>
             </div>
           </nav>
         </div>

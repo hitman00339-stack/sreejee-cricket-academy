@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 export default function LegalClient({
@@ -18,11 +17,10 @@ export default function LegalClient({
   const isPrivacy = mode === 'privacy';
 
   return (
-    <div className="bg-surface-canvas pb-20">
-      <section className="bg-navy-900 py-14 text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cricket-orange">
-            <ShieldCheck className="h-3.5 w-3.5" />
+    <div className="bg-white pb-16">
+      <section className="border-b border-slate-200/80 bg-surface-canvas py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
             {isPrivacy
               ? lang === 'hi'
                 ? 'गोपनीयता नीति'
@@ -30,18 +28,9 @@ export default function LegalClient({
               : lang === 'hi'
               ? 'नियम एवं शर्तें'
               : 'Terms & Conditions'}
-          </span>
-          <h1 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
-            {isPrivacy
-              ? lang === 'hi'
-                ? 'बच्चों और अभिभावकों की डेटा गोपनीयता नीति'
-                : 'Privacy Policy & Children’s Data Protection'
-              : lang === 'hi'
-              ? 'अकादमी नियम, अनुशासन और शर्तें'
-              : 'Terms, Discipline & Hostel Conditions'}
           </h1>
-          <p className="mt-2 text-xs text-slate-300">
-            {lang === 'hi' ? 'अंतिम अपडेट: दिसंबर 2026' : 'Last Updated: December 2026'}
+          <p className="mt-2 text-sm text-slate-500">
+            {lang === 'hi' ? 'अंतिम अपडेट: दिसंबर 2026' : 'Last updated: December 2026'}
           </p>
         </div>
       </section>
