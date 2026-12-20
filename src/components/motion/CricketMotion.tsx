@@ -507,10 +507,11 @@ export function HorizontalFacilityRail({
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const isCoarse = window.matchMedia?.('(pointer: coarse)').matches;
-    const isMobile = window.innerWidth < 1024;
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (isCoarse || isMobile || prefersReduced) return;
+    const isDesktopPin = () =>
+      !prefersReduced &&
+      !window.matchMedia?.('(pointer: coarse)').matches &&
+      window.innerWidth >= 1024;
 
     let rafId: number | null = null;
     const update = () => {
@@ -518,6 +519,11 @@ export function HorizontalFacilityRail({
       const section = sectionRef.current;
       const track = trackRef.current;
       if (!section || !track) return;
+
+      if (!isDesktopPin()) {
+        track.style.transform = '';
+        return;
+      }
 
       const rect = section.getBoundingClientRect();
       const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
@@ -537,15 +543,16 @@ export function HorizontalFacilityRail({
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (trackRef.current) trackRef.current.style.transform = '';
     };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="scroll-mt-24 border-y border-slate-200/80 bg-surface-canvas py-14 lg:h-[210vh] lg:py-0"
+      className="scroll-mt-24 border-y border-slate-200/80 bg-surface-canvas py-14 lg:h-[250vh] lg:py-0 motion-reduce:lg:h-auto motion-reduce:lg:py-14"
     >
-      <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden">
+      <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden motion-reduce:lg:static motion-reduce:lg:h-auto motion-reduce:lg:overflow-visible">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -554,12 +561,12 @@ export function HorizontalFacilityRail({
               </h2>
               <p className="mt-1.5 text-base text-slate-600">{subheading}</p>
             </div>
-            <span className="hidden text-xs font-bold uppercase tracking-wider text-slate-400 lg:inline">
+            <span className="hidden text-xs font-bold uppercase tracking-wider text-slate-400 lg:inline motion-reduce:lg:hidden">
               {scrollHint}
             </span>
           </div>
 
-          <div className="no-scrollbar -mx-4 mt-8 overflow-x-auto px-4 snap-x snap-mandatory lg:mx-0 lg:overflow-visible lg:px-0">
+          <div className="no-scrollbar -mx-4 mt-8 overflow-x-auto px-4 pb-2 snap-x snap-mandatory lg:mx-0 lg:overflow-visible lg:px-0 motion-reduce:lg:overflow-x-auto">
             <div
               ref={trackRef}
               className="flex gap-4 will-change-transform lg:w-max lg:gap-6"

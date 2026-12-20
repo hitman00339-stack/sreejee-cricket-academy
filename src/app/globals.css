@@ -8,12 +8,16 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+    height: auto;
+    overflow-y: auto;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply bg-surface-canvas text-navy-900 font-sans antialiased overflow-x-clip;
+    min-height: 100%;
+    overflow-y: visible;
     touch-action: manipulation;
   }
 
